@@ -13,7 +13,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.mail.javamail.JavaMailSender;
 
-/** Elige el envío de correo: SMTP si hay {@code spring.mail.host}; si no, la consola (solo desarrollo). */
+/**
+ * Elige el envío de correo: la API HTTPS de Brevo si hay {@code tiza.correo.brevo-api-key}; si no,
+ * SMTP si hay {@code spring.mail.host}; si no, la consola (solo desarrollo).
+ */
 @Configuration
 public class ConfiguracionCorreo {
 
@@ -22,7 +25,14 @@ public class ConfiguracionCorreo {
     @Bean
     public EnvioCorreo envioCorreo(ObjectProvider<JavaMailSender> enviador, PropiedadesTiza propiedades,
                                    @Value("${spring.mail.host:}") String host,
-                                   @Value("${spring.mail.username:}") String usuario) {
+                                   @Value("${spring.mail.username:}") String usuario,
+                                   @Value("${tiza.correo.brevo-api-key:}") String llaveBrevo,
+                                   @Value("${tiza.correo.brevo-api-url:" + EnvioCorreoBrevoApi.URL_PREDETERMINADA + "}")
+                                   String urlBrevo) {
+        if (llaveBrevo != null && !llaveBrevo.isBlank()) {
+            log.info("Correo saliente por la API HTTPS de Brevo.");
+            return new EnvioCorreoBrevoApi(urlBrevo, llaveBrevo, propiedades.correo().remitente());
+        }
         JavaMailSender sender = enviador.getIfAvailable();
         if (host == null || host.isBlank() || sender == null) {
             log.warn("Sin SMTP: los enlaces de correo se escriben en el log; solo para desarrollo local.");

@@ -78,6 +78,8 @@ tiza:
   correo:
     # Direccion remitente (si queda vacia se usa el usuario SMTP)
     remitente: ${TIZA_MAIL_FROM:}
+    # Llave de la API HTTPS de Brevo. Si esta, se usa en lugar de SMTP (Railway bloquea SMTP en Trial/Hobby)
+    brevo-api-key: ${TIZA_BREVO_API_KEY:}
   respaldo:
     # Llave del servidor (32 bytes en Base64) que protege el respaldo de la DEK de cada cuenta.
     # Obligatoria: sin ella la aplicacion no arranca. Ver .env.example.

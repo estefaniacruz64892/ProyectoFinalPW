@@ -53,6 +53,7 @@ public abstract class PruebaIntegracion {
         registro.add("tiza.correo.asincrono", () -> "false");
         // Nunca llamar a Gemini real desde las pruebas aunque el .env tenga llave: motor simulado.
         registro.add("tiza.gemini.api-key", () -> "");
+        registro.add("tiza.correo.brevo-api-key", () -> "");
         // La tarea de vencimiento no corre sola en las pruebas: se invoca a mano.
         registro.add("tiza.vencimiento.activo", () -> "false");
     }
