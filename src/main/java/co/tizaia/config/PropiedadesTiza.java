@@ -35,8 +35,8 @@ public record PropiedadesTiza(
     public record Gemini(String apiKey,
                          @DefaultValue("gemini-4-hydrogen") String modelo,
                          @DefaultValue("https://generativelanguage.googleapis.com/v1beta") String apiUrl,
-                         @DefaultValue("30") int plazoSegundos,
-                         @DefaultValue("2048") int maxTokensSalida,
+                         @DefaultValue("60") int plazoSegundos,
+                         @DefaultValue("8192") int maxTokensSalida,
                          @DefaultValue("0.3") double temperatura) {
 
         public boolean configurado() {

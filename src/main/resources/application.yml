@@ -99,6 +99,7 @@ tiza:
     api-key: ${TIZA_GEMINI_API_KEY:}
     modelo: ${TIZA_GEMINI_MODELO:gemini-4-hydrogen}
     api-url: ${TIZA_GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta}
-    plazo-segundos: 30
-    max-tokens-salida: 2048
+    # Los modelos con razonamiento tardan más y gastan tokens "pensando" antes de responder:
+    plazo-segundos: ${TIZA_GEMINI_PLAZO:60}
+    max-tokens-salida: ${TIZA_GEMINI_MAX_TOKENS:8192}
     temperatura: 0.3

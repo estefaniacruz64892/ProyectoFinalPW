@@ -160,6 +160,7 @@ const Tiza = {
   /* Markdown mínimo y seguro (escapa primero). Divide la respuesta en bloques por encabezados "## ". */
   inline(l) {
     return l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)_(.+?)_(?=\s|$|[.,;:])/g, "$1<em>$2</em>")
+      .replace(/(^|[\s(])\*([^*\s](?:[^*]*?[^*\s])?)\*(?=[\s.,;:)!?]|$)/g, "$1<em>$2</em>")
       .replace(/`(.+?)`/g, "<code>$1</code>");
   },
   markdown(texto) {
@@ -176,6 +177,7 @@ const Tiza = {
       } else {
         cerrar();
         if (h) html += `<h4>${h[1]}</h4>`;
+        else if (/^\s*([-*_])(\s*\1){2,}\s*$/.test(cruda)) continue; // separador "---": el bloque ya separa
         else if (l.trim()) html += `<p>${l}</p>`;
       }
     }
