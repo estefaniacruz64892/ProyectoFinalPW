@@ -6,17 +6,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.IntUnaryOperator;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 
 /**
  * Motor de demostración: no usa red ni modelos. Detecta el tema escolar por palabras clave y
  * arma una respuesta con recomendaciones prácticas GENÉRICAS (nunca cita artículos ni inventa
  * normas). Usa el contexto del caso (pregunta inicial, pregunta anterior y número de
  * intercambios) y varía su redacción con un selector aleatorio inyectable, de modo que
- * regenerar produzca un texto distinto.
+ * regenerar produzca un texto distinto. Se instancia desde {@link ConfiguracionMotor} cuando no hay
+ * llave de Gemini.
  */
-@Component
 public class MotorSimulado implements MotorRespuesta {
 
     static final int MAX_FRAGMENTO = 120;
@@ -108,7 +106,6 @@ public class MotorSimulado implements MotorRespuesta {
 
     private final IntUnaryOperator elegir;
 
-    @Autowired
     public MotorSimulado() {
         this(limite -> ThreadLocalRandom.current().nextInt(limite));
     }

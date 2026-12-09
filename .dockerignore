@@ -1,0 +1,14 @@
+# Los secretos NUNCA entran a la imagen: en Railway se leen de las variables de entorno
+.env
+.env.*
+!.env.example
+target
+.git
+.gitignore
+.idea
+.claude
+*.iml
+logs
+*.log
+docs
+scripts

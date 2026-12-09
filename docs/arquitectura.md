@@ -17,7 +17,7 @@ flowchart LR
         A["admin"]
         AU["auditoria"]
         CR["cripto<br/>AES-GCM, PBKDF2"]
-        M["MotorRespuesta<br/>MotorSimulado"]
+        M["MotorRespuesta<br/>MotorGemini / MotorSimulado"]
         PA["PasarelaPago<br/>WompiPasarela"]
     end
     DB[("PostgreSQL 18<br/>10 tablas, Flyway")]
@@ -256,8 +256,8 @@ Protege frente a: robo de la base o de un volcado (todo texto de consultas está
 6. **Una sola instancia:** las sesiones y los contadores son locales. Escalar en horizontal exigiría sesión compartida y límites externos.
 7. **El registro y el cambio de correo revelan si un correo está en uso** (409 con `campos.email`). El login y la recuperación (por código o por correo) no lo revelan: `recuperar/solicitar` responde igual exista o no la cuenta (el envío ocurre en un hilo aparte para no distinguir por el tiempo).
 8. Los datos de la cuenta (nombre, correo, institución, cargo) no están cifrados; solo títulos y mensajes. La app no detecta ni anonimiza menores de edad (lo advierte `templates/legal.html`).
-9. Las respuestas son simuladas: ningún texto sale a un proveedor de IA.
-10. La IP de auditoría es la de la conexión; nunca se confía en `X-Forwarded-For` (no hay proxy).
+9. Con Gemini activo (`TIZA_GEMINI_API_KEY`), el texto de las consultas y el contexto reciente del caso **salen a Google** (API de Gemini) para generar la respuesta; el cifrado en reposo no cubre ese tránsito. En el nivel gratuito Google puede usar esos datos para mejorar sus productos. Sin llave, las respuestas son simuladas y ningún texto sale. La llave solo viaja en la cabecera `x-goog-api-key` y nunca se registra, igual que las consultas.
+10. La IP de auditoría es `getRemoteAddr()`; la aplicación nunca lee `X-Forwarded-For` por sí misma. Detrás de un proxy (Railway) se activa `server.forward-headers-strategy=native` (`TIZA_FORWARD_HEADERS`): Tomcat solo acepta la cabecera si la conexión viene de una IP interna. Activarlo sin proxy de confianza permitiría falsear la IP; no activarlo con proxy haría que todos compartan una IP y los límites por IP bloqueen a todos.
 
 ## 8. Trazabilidad con CLAUDE.md
 
@@ -266,7 +266,7 @@ Estados: **Cumple**, **Parcial**, **Fuera de alcance**. Las pruebas están en `s
 | Req. | Estado | Dónde está | Prueba que lo cubre |
 |---|---|---|---|
 | RF-01 | Cumple | `consultas/ConsultasControlador.java`, `templates/app.html` | `consultas/ConsultasApiTest` |
-| RF-02 | Parcial | El contrato REST existe (`POST /api/casos/{id}/mensajes`) pero responde `MotorSimulado`; no se llama a ninguna API de IA | `consultas/MotorSimuladoTest` |
+| RF-02 | Cumple | El contrato REST existe (`POST /api/casos/{id}/mensajes`) y responde con `MotorGemini` (API de Gemini) si hay llave, o `MotorSimulado` si no | `consultas/MotorGeminiTest`, `consultas/MotorSimuladoTest` |
 | RF-03 | Cumple | `ServicioConsultas.MAX_CONTEXTO = 20`; contexto por caso | `consultas/ConsultasMemoriaTest` |
 | RF-04 | Cumple | `ServicioConsultas`, `templates/historial.html` | `consultas/ConsultasApiTest` |
 | RF-05 | Fuera de alcance | Sin permiso en el catálogo ni endpoint; el botón existe oculto en `app.html` | Sin prueba dedicada |

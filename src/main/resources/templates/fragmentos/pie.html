@@ -6,7 +6,7 @@
     <div class="pie-grid">
       <div>
         <img th:replace="~{fragmentos/macros :: logo}">
-        <p>Plataforma de consultas jurídicas para instituciones educativas, con historial cifrado y contexto por caso. En esta entrega las respuestas son de demostración, generadas por un motor simulado.</p>
+        <p>Plataforma de consultas jurídicas para instituciones educativas, con historial cifrado y contexto por caso. <th:block th:unless="${iaReal}">En esta entrega las respuestas son de demostración, generadas por un motor simulado.</th:block><th:block th:if="${iaReal}">Las respuestas las genera un modelo de IA (Gemini) y son orientativas.</th:block></p>
       </div>
       <div>
         <h4>Navegación</h4>

@@ -46,7 +46,11 @@ public class ServicioAuditoria {
         this.reloj = reloj;
     }
 
-    /** Dirección remota de la conexión; jamás se confía en {@code X-Forwarded-For}. */
+    /**
+     * Dirección remota de la conexión. Esta clase nunca lee {@code X-Forwarded-For}: detrás de un
+     * proxy (Railway) se activa {@code server.forward-headers-strategy=native} y Tomcat reemplaza
+     * {@code getRemoteAddr()} solo si la conexión viene de una IP interna de confianza.
+     */
     public static String ipDe(HttpServletRequest peticion) {
         return peticion.getRemoteAddr();
     }

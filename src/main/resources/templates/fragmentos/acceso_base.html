@@ -12,7 +12,7 @@
       <span class="eyebrow">Asesoría legal educativa</span>
       <h2>Claridad, criterio e innovación al servicio de la educación.</h2>
       <ul class="acceso-puntos">
-        <li><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><div><strong>Respuestas con estructura</strong>Respuesta directa y recomendaciones. En esta entrega son de demostración, de un motor simulado.</div></li>
+        <li><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><div><strong>Respuestas con estructura</strong>Respuesta directa y recomendaciones. <th:block th:unless="${iaReal}">En esta entrega son de demostración, de un motor simulado.</th:block><th:block th:if="${iaReal}">Las genera un modelo de IA (Gemini) y son orientativas.</th:block></div></li>
         <li><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg><div><strong>Historial cifrado</strong>Cada consulta se guarda cifrada con una llave propia por usuario.</div></li>
         <li><svg th:replace="~{fragmentos/macros :: i('mensaje')}"></svg><div><strong>Contexto por caso</strong>Cada consulta conserva su propio contexto para seguir preguntando.</div></li>
       </ul>

@@ -12,7 +12,7 @@
       <div>
         <span class="eyebrow">Asesoría legal educativa</span>
         <h1>El respaldo legal que tu institución educativa necesita.</h1>
-        <p class="bajada">Organiza tus consultas jurídicas por caso, con historial cifrado y respuestas estructuradas. En esta entrega las respuestas son de demostración, generadas por un motor simulado.</p>
+        <p class="bajada">Organiza tus consultas jurídicas por caso, con historial cifrado y respuestas estructuradas. <th:block th:unless="${iaReal}">En esta entrega las respuestas son de demostración, generadas por un motor simulado.</th:block><th:block th:if="${iaReal}">Las respuestas las genera un modelo de IA (Gemini) y son orientativas.</th:block></p>
         <div class="botones">
           <a class="btn btn-grande" href="/registro">Comenzar ahora <svg th:replace="~{fragmentos/macros :: i('flecha')}"></svg></a>
           <a class="btn btn-grande btn-secundario" href="#como-funciona">Conocer cómo funciona</a>
@@ -38,7 +38,7 @@
           <div class="vp-usuario">Un estudiante de grado 8 publicó en redes fotos de una compañera sin su consentimiento. ¿Qué ruta debo activar?</div>
           <div class="vp-ia">
             <div class="vp-sec"><h5>Respuesta directa</h5>
-              Respuesta de demostración: aquí aparece un resumen de la situación planteada, redactado por el motor simulado.</div>
+              <th:block th:unless="${iaReal}">Respuesta de demostración: aquí aparece un resumen de la situación planteada, redactado por el motor simulado.</th:block><th:block th:if="${iaReal}">Ejemplo ilustrativo: aquí aparece un resumen de la situación planteada, redactado por el modelo de IA.</th:block></div>
             <div class="vp-sec"><h5>Recomendaciones</h5>
               <ol><li>Documenta los hechos y protege la identidad de los estudiantes.</li><li>Sigue preguntando: la consulta conserva su propio contexto.</li></ol></div>
           </div>
@@ -54,7 +54,7 @@
       <div class="seccion-cabecera" style="margin-bottom:0">
         <span class="eyebrow">¿Qué es Tiza IA?</span>
         <h2>Orientación jurídica pensada para el día a día de la escuela.</h2>
-        <p>Tiza IA es una plataforma de consultas jurídicas para instituciones educativas. En esta entrega muestra el flujo completo (cuenta, planes, consultas e historial) con respuestas de demostración de un motor simulado, no de una inteligencia artificial real.</p>
+        <p>Tiza IA es una plataforma de consultas jurídicas para instituciones educativas. <th:block th:unless="${iaReal}">En esta entrega muestra el flujo completo (cuenta, planes, consultas e historial) con respuestas de demostración de un motor simulado, no de una inteligencia artificial real.</th:block><th:block th:if="${iaReal}">Las respuestas las genera un modelo de IA (Gemini) y son orientativas; no reemplazan la asesoría de un abogado.</th:block></p>
       </div>
       <div class="pilares">
         <div class="pilar"><svg th:replace="~{fragmentos/macros :: ic('balanza', 'ico-l')}"></svg><h3>Respuestas estructuradas</h3><p>Una respuesta directa y recomendaciones, fáciles de revisar. Son de demostración, no criterio jurídico.</p></div>
@@ -110,7 +110,7 @@
       <div class="pasos">
         <div class="paso"><span class="numero">01</span><h3>Ingresa a Tiza IA</h3><p>Crea tu cuenta con los datos de tu institución, guarda tu código de recuperación y elige tu plan.</p></div>
         <div class="paso"><span class="numero">02</span><h3>Describe tu consulta o situación</h3><p>Cuéntala con tus palabras. Cada consulta conserva su propio contexto para que sigas preguntando.</p></div>
-        <div class="paso"><span class="numero">03</span><h3>Recibe una respuesta estructurada</h3><p>Una respuesta directa y recomendaciones. En esta entrega son de demostración, generadas por un motor simulado.</p></div>
+        <div class="paso"><span class="numero">03</span><h3>Recibe una respuesta estructurada</h3><p>Una respuesta directa y recomendaciones. <th:block th:unless="${iaReal}">En esta entrega son de demostración, generadas por un motor simulado.</th:block><th:block th:if="${iaReal}">Las genera un modelo de IA (Gemini) y son orientativas.</th:block></p></div>
       </div>
     </div>
   </section>

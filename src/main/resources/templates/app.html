@@ -16,7 +16,7 @@
   <section class="bienvenida oculto" id="bienvenida" aria-labelledby="saludo">
     <img th:src="@{/img/icono-t.png}" alt="" width="52" height="52">
     <h1 id="saludo">¡Hola! Soy Tiza IA.</h1>
-    <p>Cuéntame qué necesitas consultar sobre tu institución educativa. En esta entrega respondo con un motor simulado de demostración.</p>
+    <p>Cuéntame qué necesitas consultar sobre tu institución educativa. <th:block th:unless="${iaReal}">En esta entrega respondo con un motor simulado de demostración.</th:block><th:block th:if="${iaReal}">Mis respuestas las genera un modelo de IA (Gemini) y son orientativas.</th:block></p>
     <div class="sugerencias" role="list">
       <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Qué normativa regula esta situación escolar? "><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><span>¿Qué normativa regula determinada situación escolar?</span></button>
       <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Qué debo tener en cuenta al elaborar este documento institucional? "><svg th:replace="~{fragmentos/macros :: i('archivo')}"></svg><span>¿Qué debo tener en cuenta al elaborar un documento institucional?</span></button>
@@ -46,7 +46,7 @@
         <button class="btn btn-enviar" id="btn-enviar" type="submit" aria-label="Enviar consulta" disabled><svg th:replace="~{fragmentos/macros :: i('enviar')}"></svg></button>
       </div>
     </form>
-    <p class="nota-legal">Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho. En esta entrega las respuestas son simuladas.</p>
+    <p class="nota-legal">Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho. <th:block th:unless="${iaReal}">En esta entrega las respuestas son simuladas.</th:block><th:block th:if="${iaReal}">Las respuestas las genera un modelo de IA (Gemini).</th:block></p>
   </div>
 </footer>
 

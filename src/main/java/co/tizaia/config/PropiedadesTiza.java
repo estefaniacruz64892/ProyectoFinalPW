@@ -13,6 +13,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param contacto correo de contacto del pie y la politica de privacidad (opcional)
  * @param correo   ajustes del correo saliente
  * @param respaldo llave del servidor para el sobre de respaldo de la DEK
+ * @param gemini   motor de respuestas Gemini (opcional: sin llave se usa el motor simulado)
  */
 @ConfigurationProperties("tiza")
 public record PropiedadesTiza(
@@ -21,7 +22,32 @@ public record PropiedadesTiza(
         @DefaultValue("http://localhost:8080") String baseUrl,
         String contacto,
         @DefaultValue Correo correo,
-        @DefaultValue Respaldo respaldo) {
+        @DefaultValue Respaldo respaldo,
+        @DefaultValue Gemini gemini) {
+
+    /**
+     * API de Gemini (Google AI Studio). La llave solo viaja en la cabecera {@code x-goog-api-key} y
+     * jamás aparece en {@code toString}.
+     *
+     * @param modelo valor configurable; verifique el nombre vigente en AI Studio
+     * @param apiUrl base de la API, sin barra final (https salvo localhost)
+     */
+    public record Gemini(String apiKey,
+                         @DefaultValue("gemini-4-hydrogen") String modelo,
+                         @DefaultValue("https://generativelanguage.googleapis.com/v1beta") String apiUrl,
+                         @DefaultValue("30") int plazoSegundos,
+                         @DefaultValue("2048") int maxTokensSalida,
+                         @DefaultValue("0.3") double temperatura) {
+
+        public boolean configurado() {
+            return hayTexto(apiKey);
+        }
+
+        @Override
+        public String toString() {
+            return "Gemini[configurado=" + configurado() + ", modelo=" + modelo + ", llave=***]";
+        }
+    }
 
     /**
      * Correo saliente: {@code remitente} es opcional (si falta se usa el usuario SMTP);

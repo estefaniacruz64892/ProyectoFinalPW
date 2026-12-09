@@ -40,6 +40,7 @@ public class ServicioConsultas {
 
     static final String MENSAJE_NO_EXISTE = "Esa consulta no existe.";
     static final String MENSAJE_MOTOR = "No se pudo generar la respuesta. Intenta de nuevo.";
+    static final String MENSAJE_MOTOR_OCUPADO = "El servicio de IA está ocupado. Intenta de nuevo en un momento.";
     static final String MENSAJE_SOLO_RESPUESTAS = "Solo se valoran respuestas.";
     static final String MENSAJE_NO_REGENERABLE = "Solo se puede regenerar la última respuesta del modelo.";
     static final String MENSAJE_SIN_SESION = "Debes iniciar sesión para continuar.";
@@ -206,6 +207,9 @@ public class ServicioConsultas {
         String respuesta;
         try {
             respuesta = motor.responder(List.copyOf(contexto), pregunta);
+        } catch (ErrorMotor e) {
+            log.warn("El motor de respuestas falló (ocupado={}).", e.ocupado());
+            throw e.ocupado() ? new ErrorNegocio(HttpStatus.SERVICE_UNAVAILABLE, MENSAJE_MOTOR_OCUPADO) : errorMotor();
         } catch (RuntimeException e) {
             // Solo la clase: el mensaje podría traer fragmentos de la consulta.
             log.warn("El motor de respuestas falló: {}", e.getClass().getName());

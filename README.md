@@ -89,11 +89,15 @@ Reemplace en `.env` las cuatro variables `WOMPI_*` por las del panel de comercio
 
 **No es** (fuera de alcance, ver `docs/plan-implementacion.md`):
 
-- No hay IA real: las respuestas las genera `MotorSimulado` (`src/main/java/co/tizaia/consultas/MotorSimulado.java`) y llevan un aviso de simulación.
+- La IA real es opcional: con `TIZA_GEMINI_API_KEY` las respuestas las genera Gemini (`consultas/MotorGemini.java`); sin llave se usa `MotorSimulado` (`src/main/java/co/tizaia/consultas/MotorSimulado.java`) y las respuestas llevan un aviso de simulación.
 - No hay RAG, base jurídica, generación de documentos ni adjuntos (el catálogo de permisos no los incluye: `src/main/java/co/tizaia/usuarios/Permisos.java`).
 - No hay Auth0. El correo sale por SMTP (Gmail con contraseña de aplicación, Brevo, etc.); sin SMTP configurado, los enlaces se escriben en el log del servidor, solo para desarrollo local.
 - No hay cobro recurrente (solo está descrito en la propuesta), ni pagos reales: el código rechaza llaves que no sean de pruebas.
-- No hay despliegue: está pensada para ejecutarse en un equipo local, en una sola instancia.
+- Está preparada para desplegarse en Railway (`Dockerfile`, `railway.json`, ver `docs/despliegue-railway.md`), pero siempre en una sola instancia.
+
+## Despliegue
+
+Guía paso a paso para Railway (GitHub, PostgreSQL, variables, dominio, Wompi sandbox y Gemini): [`docs/despliegue-railway.md`](docs/despliegue-railway.md).
 
 ## Requisitos
 
@@ -205,7 +209,7 @@ Las pruebas usan PostgreSQL embebido (zonky), no requieren la base local ni Dock
     │   ├── usuarios/            Cuentas, sesión, RBAC, límite de intentos
     │   ├── cripto/              AES-GCM, PBKDF2, código de recuperación, respaldo del servidor, AAD
     │   ├── correo/              Envío de correo (SMTP o consola de desarrollo)
-    │   ├── consultas/           Casos, mensajes, motor simulado
+    │   ├── consultas/           Casos, mensajes, motores (Gemini / simulado)
     │   ├── suscripciones/       Planes, vigencia, vencimiento, endpoint demo
     │   ├── pagos/               Pasarela Wompi, checkout, retorno, webhook
     │   ├── admin/               Panel y matriz de permisos

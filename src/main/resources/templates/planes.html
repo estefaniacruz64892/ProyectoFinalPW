@@ -37,7 +37,7 @@
                 th:text="${usuario != null} ? ('Elegir ' + ${p.nombre()}) : ('Empezar con el ' + ${p.nombre()})">Elegir plan</button>
       </article>
     </div>
-    <p class="planes-nota"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-s')}"></svg> En esta entrega ambos planes tienen las mismas funciones: la diferencia es solo el precio. Las respuestas son de demostración, generadas por un motor simulado.</p>
+    <p class="planes-nota"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-s')}"></svg> En esta entrega ambos planes tienen las mismas funciones: la diferencia es solo el precio. <th:block th:unless="${iaReal}">Las respuestas son de demostración, generadas por un motor simulado.</th:block><th:block th:if="${iaReal}">Las respuestas las genera un modelo de IA (Gemini) y son orientativas.</th:block></p>
     <p class="planes-nota"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-s')}"></svg> El pago se hace en la pasarela segura del proveedor. Tiza IA nunca guarda datos de tarjetas ni de cuentas bancarias.</p>
   </main>
 </div>

@@ -20,6 +20,7 @@ public class MotorEspia implements MotorRespuesta {
     private final List<Llamada> llamadas = new CopyOnWriteArrayList<>();
     private volatile boolean fallar;
     private volatile boolean vacio;
+    private volatile boolean ocupado;
     private volatile long demoraMs;
     private volatile Runnable gancho;
 
@@ -36,6 +37,9 @@ public class MotorEspia implements MotorRespuesta {
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
+        }
+        if (ocupado) {
+            throw new ErrorMotor("saturado", true);
         }
         if (fallar) {
             throw new IllegalStateException("fallo del motor con " + pregunta);
@@ -58,6 +62,10 @@ public class MotorEspia implements MotorRespuesta {
         this.fallar = valor;
     }
 
+    public void ocupado(boolean valor) {
+        this.ocupado = valor;
+    }
+
     public void vacio(boolean valor) {
         this.vacio = valor;
     }
@@ -78,6 +86,7 @@ public class MotorEspia implements MotorRespuesta {
         llamadas.clear();
         fallar = false;
         vacio = false;
+        ocupado = false;
         demoraMs = 0;
         gancho = null;
     }

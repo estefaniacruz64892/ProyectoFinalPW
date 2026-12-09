@@ -8,6 +8,8 @@ spring:
     url: ${TIZA_DB_URL:jdbc:postgresql://localhost:5432/tizaia}
     username: ${TIZA_DB_USER:tizaia}
     password: ${TIZA_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${TIZA_DB_POOL:10}
   jpa:
     open-in-view: false
     hibernate:
@@ -37,8 +39,14 @@ spring:
       mail.smtp.writetimeout: 5000
 
 server:
-  port: 8080
-  address: 127.0.0.1
+  # Railway inyecta PORT; en local queda 8080
+  port: ${PORT:8080}
+  # Local: solo loopback. En contenedor/Railway se pone 0.0.0.0 (TIZA_SERVER_ADDRESS)
+  address: ${TIZA_SERVER_ADDRESS:127.0.0.1}
+  # Solo activar ("native") detras de un proxy confiable (Railway). Con native, Tomcat
+  # (RemoteIpValve) toma la IP del cliente de X-Forwarded-For SOLO si la conexion llega desde una
+  # IP interna/privada; sin proxy debe quedar en none, o cualquiera podria falsear su IP.
+  forward-headers-strategy: ${TIZA_FORWARD_HEADERS:none}
   error:
     include-message: never
     include-binding-errors: never
@@ -85,3 +93,12 @@ tiza:
     # Solo sandbox: las llaves deben ser pub_test_ y prv_test_; si no, los pagos quedan sin configurar
     api-url: https://sandbox.wompi.co/v1
     checkout-url: https://checkout.wompi.co/p/
+  gemini:
+    # Sin llave se usan respuestas simuladas. El nombre del modelo cambia con el tiempo: verifique
+    # el vigente en https://aistudio.google.com y ajuste TIZA_GEMINI_MODELO.
+    api-key: ${TIZA_GEMINI_API_KEY:}
+    modelo: ${TIZA_GEMINI_MODELO:gemini-4-hydrogen}
+    api-url: ${TIZA_GEMINI_API_URL:https://generativelanguage.googleapis.com/v1beta}
+    plazo-segundos: 30
+    max-tokens-salida: 2048
+    temperatura: 0.3

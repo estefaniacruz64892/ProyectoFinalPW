@@ -380,6 +380,17 @@ class ConsultasApiTest extends PruebaConsultas {
     // ------------------------------------------------------------ rollback
 
     @Test
+    void siElMotorEstaOcupadoResponde503ySinRastro() throws Exception {
+        Persona p = suscrita();
+        motor.ocupado(true);
+        MvcResult r = p.nav().post("/api/casos", texto("Pregunta con motor ocupado"));
+        estado(r, 503);
+        assertThat(cuerpo(r)).isEqualTo("{\"error\":\"" + ServicioConsultas.MENSAJE_MOTOR_OCUPADO + "\"}");
+        assertThat(contar("caso", p.id())).isZero();
+        motor.ocupado(false);
+    }
+
+    @Test
     void siElMotorFallaEnUnCasoNuevoNoQuedaNada() throws Exception {
         Persona p = suscrita();
         motor.fallar(true);

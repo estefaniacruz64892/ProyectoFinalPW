@@ -47,7 +47,8 @@ class AdminInicialTest extends PruebaAcceso {
     private AdminInicial con(String email, String password) {
         PropiedadesTiza propiedades = new PropiedadesTiza(new PropiedadesTiza.Admin(email, password),
                 new PropiedadesTiza.Wompi(null, null, null, null), "http://localhost:8080", null,
-                new PropiedadesTiza.Correo(null, false), new PropiedadesTiza.Respaldo(null));
+                new PropiedadesTiza.Correo(null, false), new PropiedadesTiza.Respaldo(null),
+                new PropiedadesTiza.Gemini(null, "m", "https://x.test", 30, 2048, 0.3));
         return new AdminInicial(propiedades, usuarios, cuentas);
     }
 
