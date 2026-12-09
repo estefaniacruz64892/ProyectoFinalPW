@@ -67,7 +67,7 @@ public class ServicioCorreoCuentas {
         Usuario usuario = usuarios.findByIdParaActualizar(fila.usuarioId())
                 .orElseThrow(ServicioCorreoCuentas::enlaceInvalido);
         if (!TokensCorreo.VERIFICAR.equals(fila.tipo()) || fila.usado() != null || !ahora.isBefore(fila.vence())
-                || !fila.email().equals(usuario.getEmail()) || !usuario.estaActivo()) {
+                || !fila.email().equals(usuario.getEmail())) {
             throw enlaceInvalido();
         }
         if (!tokens.consumir(fila.id())) {
@@ -127,7 +127,7 @@ public class ServicioCorreoCuentas {
     public void solicitarRecuperacion(String email, String ip) {
         Optional<Usuario> encontrado = usuarios.findByEmail(email);
         Usuario usuario = encontrado.orElse(null);
-        boolean elegible = usuario != null && usuario.estaActivo() && usuario.tieneEmailVerificado()
+        boolean elegible = usuario != null && usuario.tieneEmailVerificado()
                 && repositorioLlaves.findById(usuario.getId()).map(l -> l.sobreRespaldo().isPresent()).orElse(false);
         if (!elegible) {
             return;
@@ -162,7 +162,7 @@ public class ServicioCorreoCuentas {
         if (!ahora.isBefore(fila.vence())) {
             throw falloEnlace(usuario, ip, "enlace vencido");
         }
-        if (!usuario.estaActivo() || !usuario.tieneEmailVerificado() || !fila.email().equals(usuario.getEmail())) {
+        if (!usuario.tieneEmailVerificado() || !fila.email().equals(usuario.getEmail())) {
             throw falloEnlace(usuario, ip, "cuenta no elegible");
         }
         LlaveUsuario llave = repositorioLlaves.findById(id).orElse(null);

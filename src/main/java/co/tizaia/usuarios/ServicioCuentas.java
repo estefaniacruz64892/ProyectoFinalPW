@@ -166,18 +166,18 @@ public class ServicioCuentas {
     // ------------------------------------------------------------ login
 
     /**
-     * Verifica las credenciales y abre la DEK. Correo inexistente, cuenta suspendida o contraseña
-     * errada responden igual (401) y todos ejecutan un BCrypt. Un {@link ErrorCripto} al abrir la
+     * Verifica las credenciales y abre la DEK. Correo inexistente o contraseña errada responden
+     * igual (401) y los dos ejecutan un BCrypt. Una cuenta suspendida SÍ entra, en modo lectura. Un {@link ErrorCripto} al abrir la
      * DEK con la contraseña correcta NO es "contraseña errada": se propaga y sale como 500 genérico.
      * No usa transacción: el PBKDF2 no debe retener una conexión.
      */
     public Autenticado autenticar(String email, String password, String ip) {
         Optional<Usuario> encontrado = usuarios.findByEmail(email);
         Usuario usuario = encontrado.orElse(null);
-        boolean activo = usuario != null && usuario.estaActivo();
-        boolean coincide = coincide(password, activo ? usuario.getPasswordHash() : senuelo());
-        if (!activo || !coincide) {
-            String motivo = usuario == null ? "correo desconocido" : !activo ? "cuenta suspendida" : "contraseña errada";
+        boolean existe = usuario != null;
+        boolean coincide = coincide(password, existe ? usuario.getPasswordHash() : senuelo());
+        if (!existe || !coincide) {
+            String motivo = existe ? "contraseña errada" : "correo desconocido";
             auditoria.registrar(TipoEvento.LOGIN_FALLIDO, usuario == null ? null : usuario.getId(), email, ip,
                     "Credenciales rechazadas: " + motivo);
             throw new ErrorNegocio(HttpStatus.UNAUTHORIZED, MENSAJE_CREDENCIALES);
@@ -228,8 +228,8 @@ public class ServicioCuentas {
             throw falloRecuperacion(null, s.email(), ip, "correo desconocido");
         }
         Usuario usuario = usuarios.findByIdParaActualizar(id).orElse(null);
-        if (usuario == null || !usuario.estaActivo()) {
-            throw falloRecuperacion(id, s.email(), ip, "cuenta suspendida");
+        if (usuario == null) {
+            throw falloRecuperacion(id, s.email(), ip, "cuenta inexistente");
         }
         LlaveUsuario llave = repositorioLlaves.findById(id).orElse(null);
         SobreLlave sobreCodigo = llave == null ? null : llave.sobreCodigo().orElse(null);

@@ -13,10 +13,11 @@ import java.util.Set;
  * @param rol         rol efectivo: admin, basico, avanzado o pendiente
  * @param suscripcion suscripción vigente o {@code null}
  * @param emailVerificado si la persona ya confirmó su correo
+ * @param suspendida  si el administrador la suspendió (solo lectura)
  */
 public record CuentaActual(long id, String email, String nombre, String institucion, String cargo,
                            String rol, Instant creado, int versionSeguridad, Set<String> permisos,
-                           SuscripcionVigente suscripcion, boolean emailVerificado) {
+                           SuscripcionVigente suscripcion, boolean emailVerificado, boolean suspendida) {
 
     /** Nombre del atributo de la petición. */
     public static final String ATRIBUTO = CuentaActual.class.getName();

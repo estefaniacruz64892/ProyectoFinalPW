@@ -12,6 +12,13 @@
   const estado = { casoId: null, permisos: new Set(), enviando: false, mensajes: 0, adjunto: null, ultimoDoc: "" };
   const LOGO = document.querySelector(".lateral .marca img")?.src || "";
 
+  const AVISO_SUSPENDIDA = "Tu cuenta está suspendida. Puedes revisar tu historial, pero no hacer consultas nuevas. Escríbenos para reactivarla.";
+  /** Borra la alerta; si la cuenta está suspendida, deja el aviso fijo. */
+  function limpiarAlerta() {
+    if (estado.suspendida) Tiza.alerta(AVISO_SUSPENDIDA, "info");
+    else Tiza.alerta("");
+  }
+
   /* ---------- Cabecera de la conversación ---------- */
   function ponerTitulo(texto, editable) {
     el.titulo.querySelector("span").textContent = texto;
@@ -121,7 +128,7 @@
     el.bienvenida.classList.remove("oculto");
     ponerTitulo("Nueva consulta", false);
     actualizarEstado();
-    Tiza.alerta("");
+    limpiarAlerta();
     TizaLateral.marcarActivo(null);
     history.replaceState(null, "", "/app");
     el.texto.focus();
@@ -129,7 +136,7 @@
 
   async function abrirCaso(id) {
     if (estado.enviando) return;
-    Tiza.alerta("");
+    limpiarAlerta();
     el.bienvenida.classList.add("oculto");
     el.hilo.classList.remove("oculto");
     limpiarHilo();
@@ -169,7 +176,7 @@
 
   async function enviarConsulta(texto) {
     texto = texto.trim();
-    if (estado.enviando || !texto) return;
+    if (estado.enviando || estado.suspendida || !texto) return;
     estado.enviando = true;
     Tiza.alerta("");
     el.bienvenida.classList.add("oculto");
@@ -380,6 +387,13 @@
     try {
       const yo = await TizaLateral.yo;
       estado.permisos = new Set(yo.permisos);
+      if (yo.suspendida) {
+        estado.suspendida = true;
+        el.texto.disabled = true;
+        el.texto.placeholder = "Tu cuenta está suspendida: no puedes hacer consultas nuevas.";
+        document.querySelectorAll("[data-sugerencia]").forEach((b) => { b.disabled = true; });
+        limpiarAlerta();
+      }
     } catch (err) { Tiza.alerta(err.message); }
     if (estado.permisos.has("adjunto.subir")) el.adjuntar.classList.remove("oculto");
     if (estado.permisos.has("rag.usar")) {

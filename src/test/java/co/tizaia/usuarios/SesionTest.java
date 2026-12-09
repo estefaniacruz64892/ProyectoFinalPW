@@ -249,21 +249,21 @@ class SesionTest extends PruebaAcceso {
     }
 
     @Test
-    void laSuspensionCierraLaSesionEnLaSiguientePeticionYImpideNuevosLogin() throws Exception {
+    void laSuspensionDejaLaSesionEnModoLecturaEnLaSiguientePeticion() throws Exception {
         Cuenta cuenta = cliente().registrar();
         ClientePrueba nav = conSesion(cuenta);
         MockHttpSession sesion = nav.sesion();
         LlaveAbierta llave = llaveDe(sesion);
-        assertThat(nav.get("/api/auth/yo").getResponse().getStatus()).isEqualTo(200);
+        assertThat(ClientePrueba.json(nav.get("/api/auth/yo")).get("suspendida").asBoolean()).isFalse();
 
         jdbc.update("UPDATE usuario SET estado = 'suspendido' WHERE email = ?", cuenta.email());
 
-        assertThat(nav.get("/api/auth/yo").getResponse().getStatus()).isEqualTo(401);
-        assertThat(llave.estaAbierta()).isFalse();
-        assertThat(sesion.isInvalid()).isTrue();
-        MvcResult login = cliente().login(cuenta.email(), cuenta.password());
-        assertThat(login.getResponse().getStatus()).isEqualTo(401);
-        assertThat(ClientePrueba.json(login).get("error").asString()).isEqualTo("Correo o contraseña incorrectos.");
+        MvcResult yo = nav.get("/api/auth/yo");
+        assertThat(yo.getResponse().getStatus()).isEqualTo(200);
+        assertThat(ClientePrueba.json(yo).get("suspendida").asBoolean()).isTrue();
+        assertThat(ClientePrueba.json(yo).get("permisos").toString()).doesNotContain("consulta.crear", "pago.realizar");
+        assertThat(llave.estaAbierta()).isTrue();
+        assertThat(sesion.isInvalid()).isFalse();
     }
 
     @Test

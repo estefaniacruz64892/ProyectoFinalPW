@@ -165,11 +165,11 @@ class RecuperacionPorCorreoTest extends PruebaAcceso {
     }
 
     @Test
-    void cuentaSuspendidaNoRecibeEnlace() throws Exception {
+    void cuentaSuspendidaTambienRecibeEnlace() throws Exception {
         Cuenta cuenta = registrarVerificada(cliente());
         jdbc.update("UPDATE usuario SET estado = 'suspendido' WHERE email = ?", cuenta.email());
         assertThat(solicitar(cliente(), cuenta.email()).getResponse().getStatus()).isEqualTo(200);
-        assertThat(correo.ultimo(cuenta.email(), ASUNTO_RECUPERAR)).isEmpty();
+        assertThat(correo.ultimo(cuenta.email(), ASUNTO_RECUPERAR)).isPresent();
     }
 
     @Test

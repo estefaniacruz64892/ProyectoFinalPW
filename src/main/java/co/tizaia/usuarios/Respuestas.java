@@ -36,6 +36,7 @@ public final class Respuestas {
 
     /** {@code suscripcion} es {@code null} si no hay una vigente. */
     public record Yo(long id, String nombre, String email, String institucion, String cargo, String rol,
-                     List<String> permisos, SuscripcionVigente suscripcion, boolean emailVerificado) {
+                     List<String> permisos, SuscripcionVigente suscripcion, boolean emailVerificado,
+                     boolean suspendida) {
     }
 }

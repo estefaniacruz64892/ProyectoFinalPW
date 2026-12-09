@@ -105,9 +105,12 @@ class AdminUsuariosTest extends PruebaAdmin {
         // La llave se cerró en el acto y la siguiente petición de su sesión es anónima.
         assertThat(llave.estaAbierta()).isFalse();
         assertThat(estado(usuario.nav().get("/api/auth/yo"))).isEqualTo(401);
-        // No puede volver a entrar mientras esté suspendido.
+        // Suspendido vuelve a entrar, lee su historial pero no consulta.
         ClientePrueba intento = cliente();
-        assertThat(estado(intento.login(usuario.email(), ClientePrueba.CLAVE))).isEqualTo(401);
+        assertThat(estado(intento.login(usuario.email(), ClientePrueba.CLAVE))).isEqualTo(200);
+        assertThat(estado(intento.get("/api/casos/" + casoId))).isEqualTo(200);
+        assertThat(estado(intento.post("/api/casos", Map.of("texto", "Otra consulta")))).isEqualTo(403);
+        assertThat(estado(intento.post("/api/casos/" + casoId + "/mensajes", Map.of("texto", "Sigo")))).isEqualTo(403);
         // Evento tras el commit, a nombre del admin.
         assertThat(jdbc.queryForObject("SELECT detalle FROM evento WHERE tipo = 'usuario.estado' AND usuario_id = ?",
                 String.class, admin.id())).isEqualTo("usuario=" + usuario.id() + " estado=suspendido");

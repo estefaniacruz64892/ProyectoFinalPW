@@ -67,25 +67,43 @@ class LoginTest extends PruebaAcceso {
     }
 
     @Test
-    void errorInexistenteYSuspendidoResponden401IdenticoConElMismoCuerpo() throws Exception {
+    void errorInexistenteYErradaResponden401IdenticoConElMismoCuerpo() throws Exception {
         Cuenta existente = nueva();
         Cuenta suspendida = nueva();
         jdbc.update("UPDATE usuario SET estado = 'suspendido' WHERE email = ?", suspendida.email());
 
         MvcResult errada = cliente().login(existente.email(), "Otra-Clave-9999");
         MvcResult inexistente = cliente().login(ClientePrueba.emailUnico(), "Otra-Clave-9999");
-        MvcResult suspendidaConClaveBuena = cliente().login(suspendida.email(), suspendida.password());
+        MvcResult suspendidaConClaveErrada = cliente().login(suspendida.email(), "Otra-Clave-9999");
 
-        for (MvcResult r : List.of(errada, inexistente, suspendidaConClaveBuena)) {
+        for (MvcResult r : List.of(errada, inexistente, suspendidaConClaveErrada)) {
             assertThat(r.getResponse().getStatus()).isEqualTo(401);
             assertThat(ClientePrueba.texto(r)).isEqualTo(ClientePrueba.texto(errada));
             assertThat(ClientePrueba.json(r).get("error").asString()).isEqualTo(MENSAJE);
             assertThat(ClientePrueba.json(r).has("campos")).isFalse();
         }
-        // Ni la suspendida abre sesion ni la de contrasena errada.
+        // La contrasena errada no abre sesion.
         ClientePrueba c = cliente();
-        c.login(suspendida.email(), suspendida.password());
+        c.login(existente.email(), "Otra-Clave-9999");
         assertThat(c.get("/api/auth/yo").getResponse().getStatus()).isEqualTo(401);
+    }
+
+    @Test
+    void cuentaSuspendidaEntraSoloEnModoLectura() throws Exception {
+        Cuenta suspendida = nueva();
+        jdbc.update("UPDATE usuario SET estado = 'suspendido' WHERE email = ?", suspendida.email());
+
+        ClientePrueba c = cliente();
+        MvcResult login = c.login(suspendida.email(), suspendida.password());
+        assertThat(login.getResponse().getStatus()).isEqualTo(200);
+        assertThat(ClientePrueba.json(login).get("siguiente").asString()).isEqualTo("/app");
+
+        var yo = ClientePrueba.json(c.get("/api/auth/yo"));
+        assertThat(yo.get("suspendida").asBoolean()).isTrue();
+        assertThat(yo.get("permisos").toString()).isEqualTo("[\"cuenta.ver\",\"historial.ver\"]");
+        assertThat(c.get("/api/casos").getResponse().getStatus()).isEqualTo(200);
+        assertThat(c.post("/api/casos", java.util.Map.of("texto", "Consulta nueva")).getResponse().getStatus())
+                .isIn(402, 403); // sin plan responde 402; con plan y suspendida, 403
     }
 
     @Test

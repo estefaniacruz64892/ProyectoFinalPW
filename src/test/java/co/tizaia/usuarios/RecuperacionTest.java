@@ -133,8 +133,6 @@ class RecuperacionTest extends PruebaAcceso {
     @Test
     void todosLosFallosSonElMismoErrorSinPistas() throws Exception {
         Cuenta valida = cliente().registrar();
-        Cuenta suspendida = cliente().registrar();
-        jdbc.update("UPDATE usuario SET estado = 'suspendido' WHERE email = ?", suspendida.email());
         Cuenta sinCodigo = cliente().registrar();
         jdbc.update("UPDATE llave_usuario SET salt_codigo = NULL, iv_codigo = NULL, dek_codigo = NULL WHERE usuario_id = ?",
                 idDe(sinCodigo.email()));
@@ -142,7 +140,6 @@ class RecuperacionTest extends PruebaAcceso {
 
         List<MvcResult> fallos = List.of(
                 recuperar(cliente(), ClientePrueba.emailUnico(), valida.codigo()),          // correo inexistente
-                recuperar(cliente(), suspendida.email(), suspendida.codigo()),               // suspendida con codigo bueno
                 recuperar(cliente(), sinCodigo.email(), valida.codigo()),                    // sin codigo
                 recuperar(cliente(), valida.email(), ajena.codigo()),                        // codigo de otra cuenta
                 recuperar(cliente(), valida.email(), "0000-0000-0000-0000-0000-0000-0000-0000"), // codigo errado
@@ -158,7 +155,7 @@ class RecuperacionTest extends PruebaAcceso {
         // La cuenta valida no cambio y el codigo sigue sirviendo.
         assertThat(cliente().login(valida.email(), valida.password()).getResponse().getStatus()).isEqualTo(200);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM evento WHERE tipo = 'recuperacion.fallida'", Integer.class))
-                .isGreaterThanOrEqualTo(7);
+                .isGreaterThanOrEqualTo(6);
     }
 
     @Test

@@ -179,7 +179,7 @@ public class AccesoControlador {
     public Respuestas.Yo yo(HttpServletRequest peticion) {
         CuentaActual c = cuentaDe(peticion);
         return new Respuestas.Yo(c.id(), c.nombre(), c.email(), c.institucion(), c.cargo(), c.rol(),
-                c.permisos().stream().sorted().toList(), c.suscripcion(), c.emailVerificado());
+                c.permisos().stream().sorted().toList(), c.suscripcion(), c.emailVerificado(), c.suspendida());
     }
 
     /** Reenvía el enlace de confirmación al correo actual. Cada reenvío cuenta para el límite de la cuenta. */

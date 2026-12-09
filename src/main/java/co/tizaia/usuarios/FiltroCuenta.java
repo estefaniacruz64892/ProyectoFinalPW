@@ -20,10 +20,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
  * Revalida la cuenta en CADA petición, justo después de cargar el contexto de seguridad.
- * Recarga el usuario y, si no existe, está suspendido, cambió su {@code version_seguridad},
+ * Recarga el usuario y, si no existe, cambió su {@code version_seguridad},
  * pasaron 8 horas desde que se creó la sesión o falta la llave (ausente o cerrada), invalida la
  * sesión y sigue como anónimo. Si todo está bien, calcula el rol efectivo y los permisos y los
- * pone como autoridades: lo que quedara guardado en la sesión nunca se usa para decidir.
+ * pone como autoridades: lo que quedara guardado en la sesión nunca se usa para decidir. Una
+ * cuenta suspendida sigue entrando, pero {@link ServicioRoles} la deja solo en modo lectura.
  *
  * <p>No es un bean (así el contenedor no lo registra dos veces): lo crea {@code SeguridadConfig}
  * y lo inserta solo en la cadena de seguridad. Salta los recursos estáticos.
@@ -89,7 +90,7 @@ public class FiltroCuenta extends OncePerRequestFilter {
                 return null;
             }
             Usuario usuario = usuarios.findById(principal.id()).orElse(null);
-            if (usuario == null || !usuario.estaActivo()
+            if (usuario == null
                     || usuario.getVersionSeguridad() != principal.versionSeguridad()) {
                 return null;
             }
