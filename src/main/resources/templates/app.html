@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/app_base :: pagina('Consultas', ~{::areaApp}, ~{::scriptsApp})}">
+<body>
+<th:block th:fragment="areaApp">
+<header class="barra">
+  <button class="btn btn-fantasma btn-icono btn-menu-lateral" type="button" data-abrir-lateral aria-label="Abrir menú"><svg th:replace="~{fragmentos/macros :: i('menu')}"></svg></button>
+  <button class="titulo-caso" id="titulo-caso" type="button" title="Nueva consulta"><span>Nueva consulta</span><svg th:replace="~{fragmentos/macros :: ic('editar', 'ico-s')}"></svg></button>
+  <span class="estado-caso oculto" id="estado-caso"><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg><span></span></span>
+  <span class="espacio"></span>
+  <button class="btn btn-secundario btn-chico oculto" id="btn-documento" type="button"><svg th:replace="~{fragmentos/macros :: ic('archivo', 'ico-s')}"></svg><span class="txt-largo">Generar documento</span></button>
+  <button class="btn btn-fantasma btn-icono btn-chico oculto" id="btn-opciones-caso" type="button" aria-label="Opciones de la consulta" aria-haspopup="menu" aria-expanded="false"><svg th:replace="~{fragmentos/macros :: i('mas-opciones')}"></svg></button>
+</header>
+
+<div class="conversacion" id="conversacion">
+  <section class="bienvenida oculto" id="bienvenida" aria-labelledby="saludo">
+    <img th:src="@{/img/icono-t.png}" alt="" width="52" height="52">
+    <h1 id="saludo">¡Hola! Soy Tiza IA.</h1>
+    <p>Cuéntame qué necesitas consultar sobre tu institución educativa. En esta entrega respondo con un motor simulado de demostración.</p>
+    <div class="sugerencias" role="list">
+      <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Qué normativa regula esta situación escolar? "><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><span>¿Qué normativa regula determinada situación escolar?</span></button>
+      <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Qué debo tener en cuenta al elaborar este documento institucional? "><svg th:replace="~{fragmentos/macros :: i('archivo')}"></svg><span>¿Qué debo tener en cuenta al elaborar un documento institucional?</span></button>
+      <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Cómo puedo interpretar esta disposición legal? "><svg th:replace="~{fragmentos/macros :: i('libro')}"></svg><span>¿Cómo puedo interpretar una disposición legal?</span></button>
+      <button class="sugerencia" type="button" role="listitem" data-sugerencia="¿Qué acciones puede tomar la institución ante esta situación? "><svg th:replace="~{fragmentos/macros :: i('institucion')}"></svg><span>¿Qué acciones puede tomar una institución ante determinada situación?</span></button>
+    </div>
+  </section>
+  <div class="hilo oculto" id="hilo" aria-live="polite">
+    <div class="soportes oculto" id="soportes"></div>
+  </div>
+</div>
+
+<footer class="redactor">
+  <div class="redactor-interno">
+    <div id="alerta" class="alerta oculto" role="alert"></div>
+    <form id="form-consulta" class="caja-redactor" novalidate>
+      <label class="sr" for="texto">Escribe tu consulta legal</label>
+      <div class="soportes oculto" id="adjunto-pendiente" style="padding:.75rem 1rem 0"></div>
+      <textarea id="texto" rows="1" maxlength="8000" placeholder="Escribe tu consulta legal..."></textarea>
+      <div class="herramientas">
+        <input type="file" id="archivo" class="oculto" accept=".pdf,.png,.jpg,.jpeg,.txt">
+        <button type="button" class="btn btn-fantasma btn-icono btn-chico oculto" id="btn-adjuntar" title="Adjuntar documento (PDF, imagen o TXT)" aria-label="Adjuntar documento"><svg th:replace="~{fragmentos/macros :: i('adjuntar')}"></svg></button>
+        <label class="interruptor oculto" id="rag-ctl" title="Usa la base de conocimiento jurídico de Tiza IA y muestra las fuentes consultadas">
+          <input type="checkbox" id="usar-rag"><span class="pista"></span>Base normativa
+        </label>
+        <span class="pista-teclas" id="pista-teclas"><kbd>Enter</kbd> enviar · <kbd>Shift</kbd> + <kbd>Enter</kbd> nueva línea</span>
+        <button class="btn btn-enviar" id="btn-enviar" type="submit" aria-label="Enviar consulta" disabled><svg th:replace="~{fragmentos/macros :: i('enviar')}"></svg></button>
+      </div>
+    </form>
+    <p class="nota-legal">Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho. En esta entrega las respuestas son simuladas.</p>
+  </div>
+</footer>
+
+<dialog class="modal ancho" id="modal-doc" aria-labelledby="titulo-doc">
+  <div class="modal-cuerpo">
+    <h2 id="titulo-doc">Generar documento</h2>
+    <p>Tiza IA redacta un borrador a partir de los hechos de esta consulta. Revísalo y complétalo antes de usarlo.</p>
+    <div class="fila-campos" style="margin-top:1.25rem">
+      <div class="campo"><label for="tipo-doc">Tipo de documento</label><select id="tipo-doc"></select></div>
+      <div class="campo"><label for="indicaciones">Indicaciones <span class="opcional">(opcional)</span></label>
+        <input id="indicaciones" maxlength="1000" placeholder="Ej.: incluir compromiso pedagógico"></div>
+    </div>
+    <div id="doc-resultado" class="documento oculto"></div>
+  </div>
+  <div class="modal-acciones">
+    <button class="btn btn-secundario" type="button" id="doc-cerrar">Cerrar</button>
+    <button class="btn btn-secundario oculto" type="button" id="doc-copiar"><svg th:replace="~{fragmentos/macros :: ic('copiar', 'ico-s')}"></svg> Copiar</button>
+    <button class="btn btn-secundario oculto" type="button" id="doc-descargar"><svg th:replace="~{fragmentos/macros :: ic('descargar', 'ico-s')}"></svg> Descargar .txt</button>
+    <button class="btn" type="button" id="doc-generar">Generar borrador</button>
+  </div>
+</dialog>
+</th:block>
+<th:block th:fragment="scriptsApp"><script th:src="@{/js/app.js(v=9)}"></script></th:block>
+</body>
+</html>

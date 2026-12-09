@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/acceso_base :: pagina('Elige tu nueva contraseña', ~{::bloqueArriba}, ~{::bloqueCaja})}">
+<body>
+<th:block th:fragment="bloqueArriba"><a href="/login">Volver a iniciar sesión</a></th:block>
+<th:block th:fragment="bloqueCaja">
+<div id="paso-formulario">
+  <h1>Elige tu nueva contraseña</h1>
+  <p class="bajada">Al guardarla se cierran tus sesiones abiertas. Tu historial se conserva.</p>
+  <div id="alerta" class="alerta oculto" role="alert"></div>
+  <form id="form-nueva" novalidate>
+    <div class="campo">
+      <label for="password">Contraseña nueva</label>
+      <div class="control">
+        <input id="password" name="password" type="password" autocomplete="new-password" required data-regla="password">
+        <button type="button" class="btn-ver" data-ver="password" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+      </div>
+      <div class="fortaleza" id="fortaleza" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <span class="err" data-err="password"></span>
+    </div>
+    <div class="campo">
+      <label for="password_confirmacion">Confirmar contraseña nueva</label>
+      <div class="control">
+        <input id="password_confirmacion" name="password_confirmacion" type="password" autocomplete="new-password" required data-regla="confirmacion">
+        <button type="button" class="btn-ver" data-ver="password_confirmacion" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+      </div>
+      <span class="err" data-err="password_confirmacion"></span>
+    </div>
+    <p class="ayuda" style="margin:-.5rem 0 1rem">Mínimo 10 caracteres, con letras y números.</p>
+    <button class="btn btn-grande btn-bloque" type="submit">Guardar contraseña</button>
+  </form>
+  <p class="alterno"><a href="/recuperar">Pedir un enlace nuevo</a></p>
+</div>
+<div id="paso-exito" class="estado-final oculto" tabindex="-1">
+  <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+  <h1>Tu contraseña se actualizó</h1>
+  <p class="bajada">Ya puedes iniciar sesión con tu contraseña nueva. Tu historial sigue disponible.</p>
+  <a class="btn btn-grande btn-bloque" href="/login">Ir a iniciar sesión</a>
+</div>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "tiza-embebido",
+      "runtimeExecutable": "C:\\Users\\Usuario\\Documents\\Proyecto\\mvnw.cmd",
+      "runtimeArgs": ["spring-boot:test-run", "-Dspring-boot.run.main-class=co.tizaia.TizaConPostgresEmbebido"],
+      "env": { "JAVA_HOME": "C:\\Program Files\\JetBrains\\IntelliJ IDEA 2026.2.4\\jbr" },
+      "port": 8080
+    }
+  ]
+}

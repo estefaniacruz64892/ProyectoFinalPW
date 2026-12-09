@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<footer class="pie" id="contacto" th:fragment="pie">
+  <div class="contenedor">
+    <div class="pie-grid">
+      <div>
+        <img th:replace="~{fragmentos/macros :: logo}">
+        <p>Plataforma de consultas jurídicas para instituciones educativas, con historial cifrado y contexto por caso. En esta entrega las respuestas son de demostración, generadas por un motor simulado.</p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="/#inicio">Inicio</a></li>
+          <li><a href="/#como-funciona">¿Cómo funciona?</a></li>
+          <li><a href="/#servicios">Servicios</a></li>
+          <li><a href="/planes">Planes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li th:if="${contacto != null and !#strings.isEmpty(contacto)}"><a th:href="'mailto:' + ${contacto}" th:text="${contacto}">contacto@ejemplo.co</a></li>
+          <li><a href="/login">Iniciar sesión</a></li>
+          <li><a href="/registro">Crear una cuenta</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="/privacidad">Política de privacidad</a></li>
+          <li><a href="/terminos">Términos y condiciones</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie-base">
+      <span>© 2026 Tiza IA · Claridad, criterio e innovación al servicio de la educación.</span>
+      <span>Orientación jurídica general de demostración: no sustituye el concepto de un profesional del derecho.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

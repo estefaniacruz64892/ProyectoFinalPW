@@ -1,0 +1,14 @@
+target/
+.idea/
+*.iml
+.env
+*.key
+*.db
+*.log
+logs/
+*.dump
+*.sql.gz
+dumps/
+
+# Configuración local de Claude Code
+.claude/settings.local.json

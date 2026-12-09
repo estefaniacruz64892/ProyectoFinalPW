@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Planes', '', ~{::cuerpoPlanes}, ~{::scriptsPlanes})}">
+<body>
+<th:block th:fragment="cuerpoPlanes">
+<div class="pagina-simple">
+  <header style="height:auto;min-height:72px;padding-block:.6rem;flex-wrap:wrap;gap:.5rem">
+    <a href="/" aria-label="Tiza IA · inicio" style="flex-shrink:0"><img th:replace="~{fragmentos/macros :: logo}"></a>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <th:block th:if="${usuario != null}">
+        <a class="btn btn-secundario btn-chico" href="/app"><svg th:replace="~{fragmentos/macros :: ic('izquierda', 'ico-s')}"></svg> Volver a mis consultas</a>
+        <a class="btn btn-fantasma btn-chico" href="#" data-salir>Cerrar sesión</a>
+      </th:block>
+      <a th:if="${usuario == null}" class="btn btn-secundario btn-chico" href="/login">Iniciar sesión</a>
+    </div>
+  </header>
+  <main>
+    <div class="planes-cabecera">
+      <span class="eyebrow">Planes</span>
+      <h1 th:if="${usuario != null and usuario.rol() == 'pendiente'}">Activa tu plan para empezar</h1>
+      <h1 th:unless="${usuario != null and usuario.rol() == 'pendiente'}">Elige el plan para tu institución</h1>
+      <p th:if="${usuario != null and usuario.rol() == 'pendiente'}">Tu cuenta está lista. Elige un plan y empieza a consultar hoy mismo.</p>
+      <p th:unless="${usuario != null and usuario.rol() == 'pendiente'}">Suscripción mensual. Puedes cambiar de plan cuando lo necesites.</p>
+    </div>
+    <div id="alerta" class="alerta oculto centrado" role="alert"></div>
+    <div class="planes">
+      <article th:each="p : ${planes}" th:class="${p.codigo() == 'avanzado'} ? 'plan destacado' : 'plan'">
+        <span th:if="${p.codigo() == 'avanzado'}" class="insignia" style="justify-self:start;width:max-content">Destacado</span>
+        <h2 th:text="${p.nombre()}">Plan</h2>
+        <div class="precio"><th:block th:text="${p.precioFormateado()}">$0</th:block> <span>COP / mes</span></div>
+        <ul>
+          <li><svg th:replace="~{fragmentos/macros :: i('check')}"></svg><span>Consultas con contexto independiente por caso</span></li>
+          <li><svg th:replace="~{fragmentos/macros :: i('check')}"></svg><span>Historial cifrado con llave propia</span></li>
+          <li><svg th:replace="~{fragmentos/macros :: i('check')}"></svg><span>Recuperación de tu cuenta e historial por correo</span></li>
+        </ul>
+        <button th:class="${p.codigo() == 'avanzado'} ? 'btn btn-bloque' : 'btn btn-secundario btn-bloque'" th:data-plan="${p.codigo()}"
+                th:text="${usuario != null} ? ('Elegir ' + ${p.nombre()}) : ('Empezar con el ' + ${p.nombre()})">Elegir plan</button>
+      </article>
+    </div>
+    <p class="planes-nota"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-s')}"></svg> En esta entrega ambos planes tienen las mismas funciones: la diferencia es solo el precio. Las respuestas son de demostración, generadas por un motor simulado.</p>
+    <p class="planes-nota"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-s')}"></svg> El pago se hace en la pasarela segura del proveedor. Tiza IA nunca guarda datos de tarjetas ni de cuentas bancarias.</p>
+  </main>
+</div>
+</th:block>
+<th:block th:fragment="scriptsPlanes"><script th:src="@{/js/planes.js(v=9)}" th:data-autenticado="${usuario != null} ? 'si' : 'no'"></script></th:block>
+</body>
+</html>

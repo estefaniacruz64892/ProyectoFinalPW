@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina(${doc == 'terminos' ? 'Términos y condiciones' : 'Política de privacidad'}, 'publico', ~{::cuerpoLegal}, ~{::scriptsLegal})}">
+<body>
+<th:block th:fragment="cuerpoLegal">
+<th:block th:replace="~{fragmentos/cabecera_publica :: cabecera}"></th:block>
+<main class="contenedor">
+  <article class="legal-doc">
+    <span class="eyebrow">Legal</span>
+    <th:block th:if="${doc == 'terminos'}">
+    <h1>Términos y condiciones</h1>
+    <div class="alerta info" style="margin-top:1.25rem"><svg th:replace="~{fragmentos/macros :: i('alerta')}"></svg><span>Borrador de referencia del producto. Debe ser revisado y aprobado por un profesional del derecho antes de su publicación definitiva.</span></div>
+    <h2>1. Qué es Tiza IA</h2>
+    <p>Tiza IA es una plataforma de consultas jurídicas generales para instituciones educativas. Esta entrega es una demostración: las respuestas las genera un motor simulado, no un modelo de inteligencia artificial ni un profesional del derecho.</p>
+    <h2>2. Alcance de las respuestas</h2>
+    <p>Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho. Pueden contener errores u omisiones, y la normativa puede cambiar. Antes de tomar decisiones con efectos jurídicos, verifica el texto oficial vigente y consulta a un abogado cuando sea necesario.</p>
+    <h2>3. Cuenta y uso adecuado</h2>
+    <ul>
+      <li>Eres responsable de la veracidad de los datos de tu cuenta y de mantener tu contraseña y tu código de recuperación en reserva.</li>
+      <li>Usa el servicio para fines relacionados con la gestión educativa y evita incluir datos personales que no sean necesarios.</li>
+      <li>No intentes acceder a información de otros usuarios ni afectar el funcionamiento de la plataforma.</li>
+    </ul>
+    <h2>4. Planes y pagos</h2>
+    <p>Crear consultas requiere una suscripción mensual activa. En esta entrega ambos planes tienen las mismas funciones. Los pagos se procesan en la pasarela del proveedor; Tiza IA no almacena datos de tarjetas ni de cuentas bancarias. Al vencer la suscripción no puedes crear consultas nuevas hasta renovarla, pero tu historial sigue disponible para su lectura.</p>
+    <h2>5. Contenido generado</h2>
+    <p>Las respuestas de demostración no constituyen asesoría y deben ser revisadas y validadas por la institución y por un profesional antes de cualquier uso.</p>
+    </th:block>
+    <th:block th:unless="${doc == 'terminos'}">
+    <h1>Política de privacidad</h1>
+    <div class="alerta info" style="margin-top:1.25rem"><svg th:replace="~{fragmentos/macros :: i('alerta')}"></svg><span>Borrador de referencia del producto. Debe ser revisado y aprobado por un profesional del derecho antes de su publicación definitiva.</span></div>
+    <h2>1. Datos que tratamos</h2>
+    <p>Datos de la cuenta (nombre, correo, institución y cargo), el contenido de tus consultas y registros técnicos de seguridad (por ejemplo, intentos de inicio de sesión).</p>
+    <h2>2. Para qué los usamos</h2>
+    <p>Para prestar el servicio, mantener el historial de tus consultas, gestionar tu suscripción y proteger la seguridad de la plataforma.</p>
+    <h2>3. Cómo los protegemos</h2>
+    <ul>
+      <li>Los títulos, preguntas y respuestas de tus consultas se guardan cifrados, con una llave propia por usuario.</li>
+      <li>El límite: no es cifrado extremo a extremo. El servidor ve el texto mientras tu sesión está abierta, y lo procesa para generar la respuesta de demostración.</li>
+      <li>Para poder recuperar tu cuenta por correo, el servidor guarda una copia de tu llave protegida con una llave de respaldo que se mantiene fuera de la base de datos. Esa llave solo se usa cuando tú pides recuperar la contraseña con el enlace de tu correo confirmado.</li>
+      <li>Las contraseñas se almacenan con un algoritmo de hash; nunca en texto plano.</li>
+      <li>Cada usuario solo puede ver sus propias consultas.</li>
+    </ul>
+    <h2>4. Datos de niñas, niños y adolescentes</h2>
+    <p>Por la naturaleza del servicio, las consultas pueden referirse a menores de edad. Evita incluir nombres o datos que los identifiquen: la plataforma no los detecta ni los anonimiza. Se tratan con especial cuidado, conforme al régimen colombiano de protección de datos personales (Ley 1581 de 2012) y al interés superior del niño, niña o adolescente.</p>
+    <h2>5. Tus derechos</h2>
+    <p>Puedes consultar y actualizar tus datos desde Configuración y eliminar tus consultas en cualquier momento desde el historial.<th:block th:if="${contacto != null and !#strings.isEmpty(contacto)}"> Para otras solicitudes escríbenos a <a th:href="'mailto:' + ${contacto}" th:text="${contacto}">contacto@ejemplo.co</a>.</th:block></p>
+    </th:block>
+  </article>
+</main>
+<th:block th:replace="~{fragmentos/pie :: pie}"></th:block>
+</th:block>
+<th:block th:fragment="scriptsLegal"><script th:src="@{/js/publico.js(v=9)}"></script></th:block>
+</body>
+</html>

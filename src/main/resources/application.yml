@@ -1,0 +1,87 @@
+spring:
+  application:
+    name: tizaia
+  # Los secretos viven en .env (ignorado por Git); ver .env.example
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${TIZA_DB_URL:jdbc:postgresql://localhost:5432/tizaia}
+    username: ${TIZA_DB_USER:tizaia}
+    password: ${TIZA_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          # Estaticos cacheables; las paginas llevan ?v= para invalidar al cambiar
+          max-age: 1h
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  # SMTP para los correos de confirmacion y recuperacion. Sin host, los enlaces se escriben en el
+  # log (solo para desarrollo local). Ver .env.example.
+  mail:
+    host: ${TIZA_MAIL_HOST:}
+    port: ${TIZA_MAIL_PORT:587}
+    username: ${TIZA_MAIL_USER:}
+    password: ${TIZA_MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+
+server:
+  port: 8080
+  address: 127.0.0.1
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+  servlet:
+    session:
+      timeout: 30m
+      persistent: false
+      tracking-modes: cookie
+      cookie:
+        name: TIZASESION
+        http-only: true
+        same-site: lax
+        secure: ${TIZA_COOKIE_SECURE:false}
+
+logging:
+  level:
+    root: INFO
+    # Sin sentencias ni parametros SQL: podrian contener datos personales
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN
+    org.hibernate.orm.jdbc.extract: WARN
+
+tiza:
+  base-url: ${TIZA_BASE_URL:http://localhost:8080}
+  # Correo de contacto opcional (pie de pagina y politica de privacidad)
+  contacto: ${TIZA_CONTACTO:}
+  correo:
+    # Direccion remitente (si queda vacia se usa el usuario SMTP)
+    remitente: ${TIZA_MAIL_FROM:}
+  respaldo:
+    # Llave del servidor (32 bytes en Base64) que protege el respaldo de la DEK de cada cuenta.
+    # Obligatoria: sin ella la aplicacion no arranca. Ver .env.example.
+    llave: ${TIZA_LLAVE_RESPALDO:}
+  admin:
+    email: ${TIZA_ADMIN_EMAIL:}
+    password: ${TIZA_ADMIN_PASSWORD:}
+  wompi:
+    public-key: ${WOMPI_PUBLIC_KEY:}
+    private-key: ${WOMPI_PRIVATE_KEY:}
+    integrity-secret: ${WOMPI_INTEGRITY_SECRET:}
+    events-secret: ${WOMPI_EVENTS_SECRET:}
+    # Solo sandbox: las llaves deben ser pub_test_ y prv_test_; si no, los pagos quedan sin configurar
+    api-url: https://sandbox.wompi.co/v1
+    checkout-url: https://checkout.wompi.co/p/

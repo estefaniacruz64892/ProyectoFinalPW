@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Ha ocurrido un error', '', ~{::cuerpoError}, ~{})}">
+<body>
+<!-- Sirve a las vistas (modelo: codigo, mensaje) y al error de Boot (atributos status y error). -->
+<th:block th:fragment="cuerpoError">
+<div class="pagina-simple"
+     th:with="cod=${codigo != null ? codigo : (status != null ? status : 500)}">
+  <header><a href="/" aria-label="Tiza IA · inicio"><img th:replace="~{fragmentos/macros :: logo}"></a></header>
+  <main style="display:grid;place-items:center">
+    <section class="estado-final centrado">
+      <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('alerta')}"></svg></div>
+      <h1 th:text="${cod == 404 ? 'No encontramos esta página' : (cod == 403 ? 'No tienes acceso a esta página' : 'Algo salió mal')}">Algo salió mal</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem"
+         th:text="${mensaje != null and !#strings.isEmpty(mensaje) ? mensaje : (cod == 404 ? 'La página que buscas no existe o fue movida.' : (cod == 403 ? 'Tu cuenta no tiene permiso para ver esta sección.' : 'Ocurrió un error inesperado. Intenta de nuevo más tarde.'))}">Ocurrió un error inesperado.</p>
+      <a class="btn btn-grande" href="/">Volver al inicio</a>
+      <p class="nota" th:text="'Código ' + ${cod}">Código 500</p>
+    </section>
+  </main>
+</div>
+</th:block>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="cabecera-publica" id="cabecera" th:fragment="cabecera">
+  <div class="contenedor">
+    <a href="/" aria-label="Tiza IA · inicio"><img th:replace="~{fragmentos/macros :: logo}"></a>
+    <nav class="nav-publica" id="nav-publica" aria-label="Principal">
+      <a href="/#inicio">Inicio</a>
+      <a href="/#como-funciona">¿Cómo funciona?</a>
+      <a href="/#servicios">Servicios</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="acciones-publicas">
+      <a class="btn btn-secundario" href="/login">Iniciar sesión</a>
+      <a class="btn" href="/registro">Comenzar</a>
+    </div>
+    <button class="btn btn-fantasma btn-icono btn-menu-movil" id="btn-menu-movil" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-publica"><svg th:replace="~{fragmentos/macros :: i('menu')}"></svg></button>
+  </div>
+</header>
+</body>
+</html>

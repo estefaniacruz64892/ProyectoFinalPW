@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="pagina(titulo, area, scriptsArea)"
+      th:replace="~{fragmentos/base :: pagina(${titulo}, 'app-body', ~{::cuerpoApp}, ~{::scriptsApp})}">
+<body>
+<th:block th:fragment="cuerpoApp">
+<div class="shell" id="shell">
+  <aside class="lateral" id="lateral" aria-label="Navegación de Tiza IA">
+    <div class="lateral-cabecera">
+      <a href="/app" aria-label="Tiza IA · nueva consulta"><span th:replace="~{fragmentos/macros :: marca}"></span></a>
+      <button class="btn btn-fantasma btn-icono btn-chico btn-contraer" id="btn-contraer" type="button" aria-label="Contraer panel lateral" title="Contraer panel"><svg th:replace="~{fragmentos/macros :: i('panel')}"></svg></button>
+    </div>
+    <div class="lateral-acciones">
+      <a class="btn btn-bloque" href="/app" id="btn-nuevo" title="Nueva consulta"><svg th:replace="~{fragmentos/macros :: i('mas')}"></svg><span class="txt">Nueva consulta</span></a>
+      <div class="buscador"><svg th:replace="~{fragmentos/macros :: i('buscar')}"></svg><input id="buscar-casos" type="search" placeholder="Buscar consultas" aria-label="Buscar consultas" autocomplete="off"></div>
+    </div>
+    <nav class="lista-casos" id="lista-casos" aria-label="Consultas recientes">
+      <div class="lista-vacia"><span class="spinner"></span></div>
+    </nav>
+    <div class="lateral-nav">
+      <a href="/historial" title="Historial" th:attr="aria-current=${seccion == 'historial' ? 'page' : null}"><svg th:replace="~{fragmentos/macros :: i('historial')}"></svg><span class="txt">Historial</span></a>
+      <button type="button" id="btn-ayuda" title="Ayuda"><svg th:replace="~{fragmentos/macros :: i('ayuda')}"></svg><span class="txt">Ayuda y documentación</span></button>
+      <a href="/configuracion" title="Configuración" th:attr="aria-current=${seccion == 'configuracion' ? 'page' : null}"><svg th:replace="~{fragmentos/macros :: i('ajustes')}"></svg><span class="txt">Configuración</span></a>
+      <button type="button" class="usuario-btn" id="btn-usuario" aria-haspopup="menu" aria-expanded="false" th:title="${usuario.nombre()}"
+              th:data-nombre="${usuario.nombre()}" th:data-email="${usuario.email()}">
+        <span class="avatar" aria-hidden="true" th:text="${usuario.iniciales()}">TI</span>
+        <span class="usuario-datos"><strong th:text="${usuario.nombre()}">Nombre</strong><span id="usuario-plan" th:text="${!#strings.isEmpty(usuario.institucion()) ? usuario.institucion() : usuario.email()}">Institución</span></span>
+        <svg th:replace="~{fragmentos/macros :: ic('mas-opciones', 'ico-s')}"></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="velo" id="velo" aria-hidden="true"></div>
+
+  <div class="area">
+    <th:block th:replace="${area}"></th:block>
+  </div>
+</div>
+
+<dialog class="modal ancho" id="modal-ayuda" aria-labelledby="titulo-ayuda">
+  <div class="modal-cuerpo">
+    <h2 id="titulo-ayuda">Ayuda y documentación</h2>
+    <p>Lo esencial para sacar el mejor provecho de Tiza IA.</p>
+    <div class="ayuda-lista">
+      <div><svg th:replace="~{fragmentos/macros :: i('mensaje')}"></svg><span><strong>Cómo consultar</strong><p>Describe la situación con hechos, fechas y roles (sin necesidad de nombres reales). Cada consulta guarda su contexto: puedes seguir preguntando sobre el mismo caso.</p></span></div>
+      <div><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><span><strong>Cómo leer la respuesta</strong><p>Empieza por la <em>respuesta directa</em> y sigue con las recomendaciones. En esta entrega las respuestas son de demostración, generadas por un motor simulado: sirven para probar el flujo, no como criterio jurídico.</p></span></div>
+      <div><svg th:replace="~{fragmentos/macros :: i('libro')}"></svg><span><strong>Contexto por caso</strong><p>Cada respuesta tiene en cuenta los mensajes anteriores de su propio caso. Puedes valorar una respuesta o regenerar la última.</p></span></div>
+      <div><svg th:replace="~{fragmentos/macros :: i('escudo')}"></svg><span><strong>Privacidad</strong><p>Tu historial se guarda cifrado con una llave propia. El límite: el servidor ve el texto mientras tu sesión está abierta, así que no es cifrado extremo a extremo. Si olvidas la contraseña podrás recuperar tu cuenta con tu correo confirmado; el código de recuperación es una segunda vía.</p></span></div>
+      <div><svg th:replace="~{fragmentos/macros :: i('alerta')}"></svg><span><strong>Alcance</strong><p>Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho.</p></span></div>
+    </div>
+  </div>
+  <form method="dialog" class="modal-acciones"><button class="btn">Entendido</button></form>
+</dialog>
+</th:block>
+<th:block th:fragment="scriptsApp">
+<script th:src="@{/js/lateral.js(v=9)}"></script>
+<th:block th:replace="${scriptsArea}"></th:block>
+</th:block>
+</body>
+</html>

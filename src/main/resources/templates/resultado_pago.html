@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Resultado del pago', '', ~{::cuerpoResultado}, ~{::scriptsResultado})}">
+<body>
+<th:block th:fragment="cuerpoResultado">
+<div class="pagina-simple">
+  <header><a href="/" aria-label="Tiza IA · inicio"><img th:replace="~{fragmentos/macros :: logo}"></a></header>
+  <main style="display:grid;place-items:center">
+    <section class="estado-final centrado">
+    <th:block th:if="${estado == 'sin_id'}">
+      <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('tarjeta')}"></svg></div>
+      <h1>Consulta tu pago</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem">Si la pasarela no te devolvió a esta página con el pago, escribe aquí el id de la transacción para verificarlo.</p>
+      <p class="nota" th:if="${aviso != null}" th:text="${aviso}" role="alert">Aviso</p>
+      <form method="get" action="/pagos/resultado" id="form-transaccion">
+        <div class="campo">
+          <label for="id">Id de transacción de Wompi</label>
+          <input id="id" name="id" maxlength="64" pattern="[A-Za-z0-9\-]{1,64}" autocomplete="off" required>
+        </div>
+        <button class="btn btn-grande btn-bloque" type="submit">Verificar pago</button>
+      </form>
+      <p class="nota"><a href="/planes">Volver a planes</a></p>
+    </th:block>
+    <th:block th:if="${estado == 'no_encontrado'}">
+      <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('alerta')}"></svg></div>
+      <h1>No encontramos este pago</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem">Revisa el enlace o vuelve a intentarlo desde los planes.</p>
+      <a class="btn btn-grande" href="/planes">Volver a planes</a>
+    </th:block>
+    <th:block th:if="${estado == 'aprobado'}">
+      <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+      <h1>¡Tu plan está activo!</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem">Tu <th:block th:text="${planNombre}">Plan</th:block> quedó activo. Ya puedes empezar a consultar.</p>
+      <a class="btn btn-grande" href="/app">Ir a mis consultas <svg th:replace="~{fragmentos/macros :: i('flecha')}"></svg></a>
+      <p class="nota">Referencia <th:block th:text="${referencia}">ref</th:block></p>
+    </th:block>
+    <th:block th:if="${estado == 'rechazado'}">
+      <div class="icono-estado" style="background:var(--error-50);color:var(--error)"><svg th:replace="~{fragmentos/macros :: i('cerrar')}"></svg></div>
+      <h1>El pago fue rechazado</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem">La entidad rechazó el pago. No se realizó ningún cobro.</p>
+      <a class="btn btn-grande" href="/planes">Intentar de nuevo</a>
+    </th:block>
+    <th:block th:if="${estado == 'pendiente'}">
+      <div class="icono-estado"><span class="spinner"></span></div>
+      <h1>Confirmando tu pago</h1>
+      <p class="bajada muted" style="margin:.5rem 0 1.75rem">Estamos esperando la confirmación de la entidad. Esta página se actualiza sola.</p>
+      <a class="btn btn-secundario" href="">Actualizar</a>
+      <span data-recargar></span>
+    </th:block>
+    </section>
+  </main>
+</div>
+</th:block>
+<th:block th:fragment="scriptsResultado"><script th:src="@{/js/resultado.js(v=9)}"></script></th:block>
+</body>
+</html>

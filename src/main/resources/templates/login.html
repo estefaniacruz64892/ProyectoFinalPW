@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/acceso_base :: pagina('Iniciar sesión', ~{::bloqueArriba}, ~{::bloqueCaja})}">
+<body>
+<th:block th:fragment="bloqueArriba">¿No tienes una cuenta? <a href="/registro">Regístrate</a></th:block>
+<th:block th:fragment="bloqueCaja">
+<h1>Inicia sesión</h1>
+<p class="bajada">Ingresa para continuar con tus consultas.</p>
+<div id="alerta" class="alerta oculto" role="alert"></div>
+<form id="form-login" th:data-siguiente="${siguiente}" novalidate>
+  <div class="campo">
+    <label for="email">Correo electrónico</label>
+    <input id="email" name="email" type="email" autocomplete="username" placeholder="nombre@institucion.edu.co" required>
+    <span class="err" data-err="email"></span>
+  </div>
+  <div class="campo">
+    <label for="password">Contraseña</label>
+    <div class="control">
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="button" class="btn-ver" data-ver="password" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+    </div>
+    <span class="err" data-err="password"></span>
+  </div>
+  <div class="fila-opciones">
+    <a href="/recuperar">¿Olvidaste tu contraseña?</a>
+  </div>
+  <button class="btn btn-grande btn-bloque" type="submit">Iniciar sesión</button>
+</form>
+<p class="alterno">¿No tienes una cuenta? <a href="/registro">Regístrate</a></p>
+</th:block>
+</body>
+</html>

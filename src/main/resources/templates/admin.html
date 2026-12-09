@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Administración', '', ~{::cuerpoAdmin}, ~{::scriptsAdmin})}">
+<body>
+<th:block th:fragment="cuerpoAdmin">
+<div class="admin">
+  <header class="admin-cabecera" style="flex-wrap:wrap">
+    <span th:replace="~{fragmentos/macros :: marca}"></span>
+    <span class="insignia neutra">Administración</span>
+    <span class="espacio"></span>
+    <a class="btn btn-secundario btn-chico" href="/app"><svg th:replace="~{fragmentos/macros :: ic('mensaje', 'ico-s')}"></svg> Consultas</a>
+    <button class="btn btn-fantasma btn-chico" data-salir><svg th:replace="~{fragmentos/macros :: ic('salir', 'ico-s')}"></svg> Salir</button>
+  </header>
+  <div class="kpis" id="kpis"></div>
+  <nav class="pestanas" id="pestanas">
+    <button data-tab="usuarios" class="activa">Usuarios</button>
+    <button data-tab="permisos">Matriz de permisos</button>
+    <button data-tab="planes">Planes</button>
+    <button data-tab="eventos">Seguridad</button>
+  </nav>
+  <div id="alerta" class="alerta oculto" role="status"></div>
+  <section class="panel" id="panel"></section>
+</div>
+</th:block>
+<th:block th:fragment="scriptsAdmin"><script th:src="@{/js/admin.js(v=9)}"></script></th:block>
+</body>
+</html>

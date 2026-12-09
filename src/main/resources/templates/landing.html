@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/base :: pagina('Respaldo legal para instituciones educativas', 'publico', ~{::cuerpoLanding}, ~{::scriptsLanding})}">
+<body>
+<th:block th:fragment="cuerpoLanding">
+<th:block th:replace="~{fragmentos/cabecera_publica :: cabecera}"></th:block>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="contenedor">
+      <div>
+        <span class="eyebrow">Asesoría legal educativa</span>
+        <h1>El respaldo legal que tu institución educativa necesita.</h1>
+        <p class="bajada">Organiza tus consultas jurídicas por caso, con historial cifrado y respuestas estructuradas. En esta entrega las respuestas son de demostración, generadas por un motor simulado.</p>
+        <div class="botones">
+          <a class="btn btn-grande" href="/registro">Comenzar ahora <svg th:replace="~{fragmentos/macros :: i('flecha')}"></svg></a>
+          <a class="btn btn-grande btn-secundario" href="#como-funciona">Conocer cómo funciona</a>
+        </div>
+        <div class="confianza">
+          <span><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg> Consultas guardadas cifradas</span>
+          <span><svg th:replace="~{fragmentos/macros :: i('escudo')}"></svg> Respuestas de demostración</span>
+        </div>
+      </div>
+
+      <figure class="vista-previa" aria-label="Vista previa ilustrativa del chat de Tiza IA" style="margin:0">
+        <div class="vp-lateral" aria-hidden="true">
+          <span th:replace="~{fragmentos/macros :: marca}"></span>
+          <div class="vp-nuevo"><svg th:replace="~{fragmentos/macros :: i('mas')}"></svg> Nueva consulta</div>
+          <div class="vp-grupo">Hoy</div>
+          <div class="vp-item activo">Fotos publicadas sin consentimiento</div>
+          <div class="vp-item">Debido proceso disciplinario</div>
+          <div class="vp-grupo">Ayer</div>
+          <div class="vp-item">Solicitud de actas del comité</div>
+        </div>
+        <div class="vp-chat" aria-hidden="true">
+          <div class="vp-barra"><span>Fotos publicadas sin consentimiento</span><span class="insignia neutra"><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg> Cifrada</span></div>
+          <div class="vp-usuario">Un estudiante de grado 8 publicó en redes fotos de una compañera sin su consentimiento. ¿Qué ruta debo activar?</div>
+          <div class="vp-ia">
+            <div class="vp-sec"><h5>Respuesta directa</h5>
+              Respuesta de demostración: aquí aparece un resumen de la situación planteada, redactado por el motor simulado.</div>
+            <div class="vp-sec"><h5>Recomendaciones</h5>
+              <ol><li>Documenta los hechos y protege la identidad de los estudiantes.</li><li>Sigue preguntando: la consulta conserva su propio contexto.</li></ol></div>
+          </div>
+          <div class="vp-redactor"><span>Escribe tu consulta legal...</span><span><svg th:replace="~{fragmentos/macros :: i('enviar')}"></svg></span></div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ¿Qué es? -->
+  <section class="seccion">
+    <div class="contenedor dos-columnas">
+      <div class="seccion-cabecera" style="margin-bottom:0">
+        <span class="eyebrow">¿Qué es Tiza IA?</span>
+        <h2>Orientación jurídica pensada para el día a día de la escuela.</h2>
+        <p>Tiza IA es una plataforma de consultas jurídicas para instituciones educativas. En esta entrega muestra el flujo completo (cuenta, planes, consultas e historial) con respuestas de demostración de un motor simulado, no de una inteligencia artificial real.</p>
+      </div>
+      <div class="pilares">
+        <div class="pilar"><svg th:replace="~{fragmentos/macros :: ic('balanza', 'ico-l')}"></svg><h3>Respuestas estructuradas</h3><p>Una respuesta directa y recomendaciones, fáciles de revisar. Son de demostración, no criterio jurídico.</p></div>
+        <div class="pilar"><svg th:replace="~{fragmentos/macros :: ic('mensaje', 'ico-l')}"></svg><h3>Contexto por caso</h3><p>Cada consulta conserva su propio contexto para que sigas preguntando sobre el mismo caso.</p></div>
+        <div class="pilar"><svg th:replace="~{fragmentos/macros :: ic('candado', 'ico-l')}"></svg><h3>Historial cifrado</h3><p>Tus consultas se guardan cifradas con una llave propia por usuario.</p></div>
+        <div class="pilar"><svg th:replace="~{fragmentos/macros :: ic('idea', 'ico-l')}"></svg><h3>Un límite honesto</h3><p>El servidor ve el texto mientras tu sesión está abierta: no es cifrado extremo a extremo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Qué puedes hacer? -->
+  <section class="seccion marfil" id="servicios">
+    <div class="contenedor">
+      <div class="seccion-cabecera">
+        <span class="eyebrow">Servicios</span>
+        <h2>¿Qué puedes hacer con Tiza IA?</h2>
+        <p>Un espacio de trabajo para ordenar tus dudas jurídicas sin perder el contexto de cada caso.</p>
+      </div>
+      <div class="utilidades">
+        <article class="utilidad"><div class="icono-caja"><svg th:replace="~{fragmentos/macros :: i('mensaje')}"></svg></div><h3>Formular consultas</h3><p>Describe una situación del sector educativo y recibe una respuesta de demostración.</p></article>
+        <article class="utilidad"><div class="icono-caja"><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg></div><h3>Mantener el contexto del caso</h3><p>Sigue preguntando sin perder lo conversado antes en esa consulta.</p></article>
+        <article class="utilidad"><div class="icono-caja"><svg th:replace="~{fragmentos/macros :: i('historial')}"></svg></div><h3>Revisar tu historial</h3><p>Abre, renombra o elimina tus consultas anteriores.</p></article>
+        <article class="utilidad"><div class="icono-caja"><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg></div><h3>Proteger lo que escribes</h3><p>Se guarda cifrado; lo recuperas con tu contraseña o tu código de recuperación.</p></article>
+        <article class="utilidad"><div class="icono-caja"><svg th:replace="~{fragmentos/macros :: i('idea')}"></svg></div><h3>Valorar y regenerar respuestas</h3><p>Marca si una respuesta fue útil o pide otra versión de la última.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Para quién? -->
+  <section class="seccion bosque">
+    <div class="contenedor">
+      <div class="seccion-cabecera">
+        <span class="eyebrow">¿Para quién está diseñada?</span>
+        <h2>Para quienes toman decisiones en la escuela.</h2>
+        <p>Cada perfil encuentra en Tiza IA un espacio para ordenar sus consultas.</p>
+      </div>
+      <div class="perfiles">
+        <div class="perfil"><svg th:replace="~{fragmentos/macros :: ic('institucion', 'ico-l')}"></svg><h3>Instituciones educativas</h3><p>Un lugar común para registrar las consultas que surgen en la comunidad educativa.</p></div>
+        <div class="perfil"><svg th:replace="~{fragmentos/macros :: ic('maletin', 'ico-l')}"></svg><h3>Directivos</h3><p>Rectores y coordinadores que necesitan ordenar sus dudas y dejar constancia.</p></div>
+        <div class="perfil"><svg th:replace="~{fragmentos/macros :: ic('docente', 'ico-l')}"></svg><h3>Docentes</h3><p>Un espacio para plantear situaciones del aula y la convivencia.</p></div>
+        <div class="perfil"><svg th:replace="~{fragmentos/macros :: ic('portapapeles', 'ico-l')}"></svg><h3>Personal administrativo</h3><p>Responsables de gestión educativa que atienden solicitudes y trámites.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Cómo funciona? -->
+  <section class="seccion" id="como-funciona">
+    <div class="contenedor">
+      <div class="seccion-cabecera">
+        <span class="eyebrow">¿Cómo funciona?</span>
+        <h2>Tres pasos para pasar de la duda a la consulta.</h2>
+      </div>
+      <div class="pasos">
+        <div class="paso"><span class="numero">01</span><h3>Ingresa a Tiza IA</h3><p>Crea tu cuenta con los datos de tu institución, guarda tu código de recuperación y elige tu plan.</p></div>
+        <div class="paso"><span class="numero">02</span><h3>Describe tu consulta o situación</h3><p>Cuéntala con tus palabras. Cada consulta conserva su propio contexto para que sigas preguntando.</p></div>
+        <div class="paso"><span class="numero">03</span><h3>Recibe una respuesta estructurada</h3><p>Una respuesta directa y recomendaciones. En esta entrega son de demostración, generadas por un motor simulado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Llamado a la acción -->
+  <section class="seccion" style="padding-top:0">
+    <div class="contenedor">
+      <div class="cta-final">
+        <h2>Una educación más segura comienza con mejores decisiones.</h2>
+        <p>Claridad, criterio e innovación al servicio de la educación.</p>
+        <a class="btn btn-grande btn-claro" href="/registro">Comenzar con Tiza IA <svg th:replace="~{fragmentos/macros :: i('flecha')}"></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<th:block th:replace="~{fragmentos/pie :: pie}"></th:block>
+</th:block>
+<th:block th:fragment="scriptsLanding"><script th:src="@{/js/publico.js(v=9)}"></script></th:block>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/acceso_base :: pagina('Confirmar correo', ~{::bloqueArriba}, ~{::bloqueCaja})}">
+<body>
+<th:block th:fragment="bloqueArriba"><a href="/login">Iniciar sesión</a></th:block>
+<th:block th:fragment="bloqueCaja">
+<div id="verificacion">
+  <div id="verificar-cargando" class="estado-final" tabindex="-1" role="status">
+    <h1>Confirmando tu correo…</h1>
+    <p class="bajada"><span class="spinner"></span></p>
+  </div>
+  <div id="verificar-ok" class="estado-final oculto" tabindex="-1" role="status">
+    <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+    <h1>¡Correo confirmado!</h1>
+    <p class="bajada">Ahora podrás recuperar tu cuenta con tu correo si olvidas la contraseña.</p>
+    <a class="btn btn-grande btn-bloque" href="/app">Continuar</a>
+  </div>
+  <div id="verificar-error" class="estado-final oculto" tabindex="-1" role="alert">
+    <h1>El enlace no es válido o ya venció</h1>
+    <p class="bajada">Inicia sesión y pide un enlace nuevo desde el aviso de confirmación o desde Configuración.</p>
+    <a class="btn btn-grande btn-bloque" href="/login">Iniciar sesión</a>
+  </div>
+</div>
+</th:block>
+</body>
+</html>

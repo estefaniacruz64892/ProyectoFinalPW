@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="pagina(titulo, arriba, caja)"
+      th:replace="~{fragmentos/base :: pagina(${titulo}, 'acceso-body', ~{::cuerpoAcceso}, ~{::scriptsAcceso})}">
+<body>
+<!-- Estructura compartida de las pantallas de acceso: panel de marca + formulario. -->
+<th:block th:fragment="cuerpoAcceso">
+<div class="acceso">
+  <aside class="acceso-marca">
+    <a href="/" aria-label="Tiza IA · inicio"><span th:replace="~{fragmentos/macros :: marca}"></span></a>
+    <div class="acceso-mensaje">
+      <span class="eyebrow">Asesoría legal educativa</span>
+      <h2>Claridad, criterio e innovación al servicio de la educación.</h2>
+      <ul class="acceso-puntos">
+        <li><svg th:replace="~{fragmentos/macros :: i('balanza')}"></svg><div><strong>Respuestas con estructura</strong>Respuesta directa y recomendaciones. En esta entrega son de demostración, de un motor simulado.</div></li>
+        <li><svg th:replace="~{fragmentos/macros :: i('candado')}"></svg><div><strong>Historial cifrado</strong>Cada consulta se guarda cifrada con una llave propia por usuario.</div></li>
+        <li><svg th:replace="~{fragmentos/macros :: i('mensaje')}"></svg><div><strong>Contexto por caso</strong>Cada consulta conserva su propio contexto para seguir preguntando.</div></li>
+      </ul>
+    </div>
+    <p class="acceso-pie">Las respuestas de Tiza IA son orientativas y no sustituyen el concepto de un profesional del derecho. El servidor ve el texto mientras tu sesión está abierta: no es cifrado extremo a extremo.</p>
+  </aside>
+  <main class="acceso-form">
+    <div class="acceso-arriba">
+      <a href="/" aria-label="Tiza IA · inicio"><span th:replace="~{fragmentos/macros :: marca}"></span></a>
+      <span><th:block th:replace="${arriba}"></th:block></span>
+    </div>
+    <div class="acceso-caja">
+      <th:block th:replace="${caja}"></th:block>
+    </div>
+  </main>
+</div>
+</th:block>
+<th:block th:fragment="scriptsAcceso"><script th:src="@{/js/acceso.js(v=9)}"></script></th:block>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/acceso_base :: pagina('Crear cuenta', ~{::bloqueArriba}, ~{::bloqueCaja})}">
+<body>
+<th:block th:fragment="bloqueArriba">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></th:block>
+<th:block th:fragment="bloqueCaja">
+<div id="paso-formulario">
+  <h1>Crea tu cuenta</h1>
+  <p class="bajada">Empieza a consultar con el respaldo de Tiza IA. Toma menos de un minuto.</p>
+  <div id="alerta" class="alerta oculto" role="alert"></div>
+  <form id="form-registro" novalidate>
+    <input type="hidden" name="plan" th:value="${plan}">
+    <div class="campo">
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" autocomplete="name" maxlength="120" required data-regla="nombre">
+      <span class="err" data-err="nombre"></span>
+    </div>
+    <div class="campo">
+      <label for="email">Correo electrónico <span class="opcional">· institucional o personal</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="nombre@institucion.edu.co" required data-regla="email" aria-describedby="sugerencia-email">
+      <span class="err" data-err="email"></span>
+      <div class="sugerencia-correo oculto" id="sugerencia-email" role="status" aria-live="polite"></div>
+    </div>
+    <div class="campo">
+      <label for="institucion">Institución educativa</label>
+      <input id="institucion" name="institucion" autocomplete="organization" maxlength="160" required data-regla="institucion">
+      <span class="err" data-err="institucion"></span>
+    </div>
+    <div class="campo">
+      <label for="cargo">Cargo o rol en la institución</label>
+      <input id="cargo" name="cargo" list="cargos" maxlength="80" placeholder="Ej.: Rector(a), Docente, Coordinador(a)" required data-regla="cargo">
+      <datalist id="cargos">
+        <option value="Rector(a)"><option value="Coordinador(a) académico(a)"><option value="Coordinador(a) de convivencia">
+        <option value="Docente"><option value="Orientador(a) escolar"><option value="Secretario(a) académico(a)"><option value="Personal administrativo">
+      </datalist>
+      <span class="err" data-err="cargo"></span>
+    </div>
+    <div class="fila-campos">
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <div class="control">
+          <input id="password" name="password" type="password" autocomplete="new-password" required data-regla="password">
+          <button type="button" class="btn-ver" data-ver="password" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+        </div>
+        <div class="fortaleza" id="fortaleza" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="err" data-err="password"></span>
+      </div>
+      <div class="campo">
+        <label for="password_confirmacion">Confirmar contraseña</label>
+        <div class="control">
+          <input id="password_confirmacion" name="password_confirmacion" type="password" autocomplete="new-password" required data-regla="confirmacion">
+          <button type="button" class="btn-ver" data-ver="password_confirmacion" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+        </div>
+        <span class="err" data-err="password_confirmacion"></span>
+      </div>
+    </div>
+    <p class="ayuda" style="margin:-.5rem 0 1rem">Mínimo 10 caracteres, con letras y números.</p>
+    <div class="campo">
+      <label class="check"><input type="checkbox" name="acepta_terminos" value="on" required data-regla="terminos">
+        <span>Acepto los <a href="/terminos" target="_blank" rel="noopener">términos y condiciones</a> y la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+      <span class="err" data-err="acepta_terminos"></span>
+    </div>
+    <button class="btn btn-grande btn-bloque" type="submit">Crear cuenta</button>
+  </form>
+  <p class="acceso-legal">Tiza IA nunca guarda datos de tarjetas ni cuentas bancarias: el pago se hace en la pasarela del proveedor.</p>
+</div>
+
+<div id="paso-exito" class="estado-final oculto" tabindex="-1">
+  <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+  <h1>¡Tu cuenta está lista!</h1>
+  <p class="bajada">Bienvenido(a) a Tiza IA. Te enviamos un enlace a <strong id="registro-correo"></strong> para confirmar tu correo. Revisa también la carpeta de spam.</p>
+  <div class="alerta info" style="text-align:left"><svg th:replace="~{fragmentos/macros :: i('escudo')}"></svg><span>Si olvidas la contraseña podrás recuperar tu cuenta con tu correo confirmado. Este código es una segunda vía, por si pierdes acceso a tu correo. Se muestra una sola vez; guárdalo en un lugar seguro (por ejemplo, un gestor de contraseñas).</span></div>
+  <p id="codigo-recuperacion" class="codigo-recuperacion" aria-label="Código de recuperación" style="font:600 1.15rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em;padding:.9rem 1rem;margin:1rem 0 .5rem;border:1px dashed currentColor;border-radius:.6rem;word-break:break-all;user-select:all"></p>
+  <button type="button" class="btn btn-secundario btn-chico" id="btn-copiar-codigo"><svg th:replace="~{fragmentos/macros :: ic('copiar', 'ico-s')}"></svg> Copiar código</button>
+  <div class="campo" style="margin:1rem 0">
+    <label class="check"><input type="checkbox" id="codigo-guardado"> <span>Guardé mi código</span></label>
+  </div>
+  <a class="btn btn-grande btn-bloque" id="btn-continuar" href="/planes" aria-disabled="true">Elegir mi plan <svg th:replace="~{fragmentos/macros :: i('flecha')}"></svg></a>
+</div>
+</th:block>
+</body>
+</html>

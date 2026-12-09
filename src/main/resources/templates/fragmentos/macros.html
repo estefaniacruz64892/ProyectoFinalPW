@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Icono del sprite (fragmentos/iconos). Uso: ~{fragmentos/macros :: i('mas')} -->
+<svg th:fragment="i(nombre)" class="ico" aria-hidden="true" focusable="false"><use th:href="'#i-' + ${nombre}"/></svg>
+
+<!-- Icono con clase extra (ico-s, ico-l). Uso: ~{fragmentos/macros :: ic('mas', 'ico-s')} -->
+<svg th:fragment="ic(nombre, clase)" th:class="'ico ' + ${clase}" aria-hidden="true" focusable="false"><use th:href="'#i-' + ${nombre}"/></svg>
+
+<img th:fragment="logo" class="logo" th:src="@{/img/logo-marca.png}" alt="Tiza IA · Legal App" width="847" height="284">
+
+<span th:fragment="marca" class="marca"><img th:src="@{/img/icono-t.png}" alt="" width="32" height="32"><span class="marca-texto">Tiza IA<small>Legal App</small></span></span>
+</body>
+</html>

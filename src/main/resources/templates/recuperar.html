@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/acceso_base :: pagina('Recuperar contraseña', ~{::bloqueArriba}, ~{::bloqueCaja})}">
+<body>
+<th:block th:fragment="bloqueArriba"><a href="/login">Volver a iniciar sesión</a></th:block>
+<th:block th:fragment="bloqueCaja">
+<div id="paso-formulario">
+  <h1>Recupera tu contraseña</h1>
+  <p class="bajada">Escribe el correo de tu cuenta y te enviamos un enlace para elegir una contraseña nueva. Tu historial se conserva.</p>
+  <div id="alerta" class="alerta oculto" role="alert"></div>
+  <form id="form-solicitar" novalidate>
+    <div class="campo">
+      <label for="email-enlace">Correo electrónico</label>
+      <input id="email-enlace" name="email" type="email" autocomplete="email" placeholder="nombre@institucion.edu.co" required data-regla="email">
+      <span class="err" data-err="email"></span>
+    </div>
+    <button class="btn btn-grande btn-bloque" type="submit">Enviarme el enlace</button>
+  </form>
+  <details class="otro-metodo">
+    <summary>¿Tienes tu código de recuperación?</summary>
+    <p class="ayuda">Úsalo si ya no tienes acceso a tu correo o aún no lo habías confirmado.</p>
+  <form id="form-recuperar" novalidate>
+    <div class="campo">
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@institucion.edu.co" required data-regla="email">
+      <span class="err" data-err="email"></span>
+    </div>
+    <div class="campo">
+      <label for="codigo">Código de recuperación</label>
+      <input id="codigo" name="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="64" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" required data-regla="codigo">
+      <span class="err" data-err="codigo"></span>
+    </div>
+    <div class="fila-campos">
+      <div class="campo">
+        <label for="password">Contraseña nueva</label>
+        <div class="control">
+          <input id="password" name="password" type="password" autocomplete="new-password" required data-regla="password">
+          <button type="button" class="btn-ver" data-ver="password" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+        </div>
+        <div class="fortaleza" id="fortaleza" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <span class="err" data-err="password"></span>
+      </div>
+      <div class="campo">
+        <label for="password_confirmacion">Confirmar contraseña nueva</label>
+        <div class="control">
+          <input id="password_confirmacion" name="password_confirmacion" type="password" autocomplete="new-password" required data-regla="confirmacion">
+          <button type="button" class="btn-ver" data-ver="password_confirmacion" aria-label="Mostrar contraseña"><svg th:replace="~{fragmentos/macros :: i('ojo')}"></svg></button>
+        </div>
+        <span class="err" data-err="password_confirmacion"></span>
+      </div>
+    </div>
+    <p class="ayuda" style="margin:-.5rem 0 1rem">Mínimo 10 caracteres, con letras y números. Con el código se conserva tu historial.</p>
+    <button class="btn btn-grande btn-bloque" type="submit">Cambiar contraseña</button>
+  </form>
+  </details>
+  <p class="alterno"><a href="/login"><svg th:replace="~{fragmentos/macros :: ic('izquierda', 'ico-s')}"></svg> Volver a iniciar sesión</a></p>
+</div>
+<div id="paso-enviado" class="estado-final oculto" tabindex="-1">
+  <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+  <h1>Revisa tu correo</h1>
+  <p class="bajada" id="mensaje-enlace" role="status"></p>
+  <p class="ayuda">Si no lo ves, revisa la carpeta de spam. Solo recibes el enlace si tu correo está confirmado.</p>
+  <a class="btn btn-grande btn-bloque" href="/login">Volver a iniciar sesión</a>
+</div>
+<div id="paso-exito" class="estado-final oculto" tabindex="-1">
+  <div class="icono-estado"><svg th:replace="~{fragmentos/macros :: i('check')}"></svg></div>
+  <h1>Tu contraseña se actualizó</h1>
+  <p class="bajada">Este es tu código de recuperación nuevo; el anterior ya no sirve.</p>
+  <div class="alerta info" style="text-align:left"><svg th:replace="~{fragmentos/macros :: i('escudo')}"></svg><span>Este código es una segunda vía, por si pierdes acceso a tu correo. Se muestra una sola vez; guárdalo en un lugar seguro.</span></div>
+  <p id="codigo-recuperacion" class="codigo-recuperacion" aria-label="Código de recuperación nuevo" style="font:600 1.15rem/1.6 ui-monospace,Consolas,monospace;letter-spacing:.05em;padding:.9rem 1rem;margin:1rem 0 .5rem;border:1px dashed currentColor;border-radius:.6rem;word-break:break-all;user-select:all"></p>
+  <button type="button" class="btn btn-secundario btn-chico" id="btn-copiar-codigo"><svg th:replace="~{fragmentos/macros :: ic('copiar', 'ico-s')}"></svg> Copiar código</button>
+  <div class="campo" style="margin:1rem 0">
+    <label class="check"><input type="checkbox" id="codigo-guardado"> <span>Guardé mi código</span></label>
+  </div>
+  <a class="btn btn-grande btn-bloque" id="btn-continuar" href="/login" aria-disabled="true">Ir a iniciar sesión</a>
+</div>
+</th:block>
+</body>
+</html>

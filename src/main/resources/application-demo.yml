@@ -1,0 +1,6 @@
+# Perfil "demo": ajustes de la demostracion local. Activa POST /demo/vencer-suscripcion
+# (scripts/vencer-suscripcion.ps1), solo desde loopback y con la clave de TIZA_DEMO_CLAVE
+# (minimo 16 caracteres; si falta o es corta, el endpoint responde 404).
+tiza:
+  demo:
+    clave: ${TIZA_DEMO_CLAVE:}

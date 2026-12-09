@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/app_base :: pagina('Historial', ~{::areaHistorial}, ~{::scriptsHistorial})}">
+<body>
+<th:block th:fragment="areaHistorial">
+<header class="barra">
+  <button class="btn btn-fantasma btn-icono btn-menu-lateral" type="button" data-abrir-lateral aria-label="Abrir menú"><svg th:replace="~{fragmentos/macros :: i('menu')}"></svg></button>
+  <span class="titulo-caso"><span>Historial de consultas</span></span>
+</header>
+<div class="pagina">
+  <div class="pagina-interna">
+    <div class="pagina-cabecera">
+      <div>
+        <h1>Historial de consultas</h1>
+        <p id="resumen-historial">Todas tus consultas, guardadas cifradas y ordenadas por actividad reciente.</p>
+      </div>
+      <a class="btn" href="/app"><svg th:replace="~{fragmentos/macros :: i('mas')}"></svg> Nueva consulta</a>
+    </div>
+    <div class="herramientas-historial">
+      <div class="buscador"><svg th:replace="~{fragmentos/macros :: i('buscar')}"></svg><input id="filtro-historial" type="search" placeholder="Buscar por título" aria-label="Buscar en el historial" autocomplete="off"></div>
+    </div>
+    <div id="tabla-historial"><div class="vacio"><span class="spinner"></span></div></div>
+  </div>
+</div>
+</th:block>
+<th:block th:fragment="scriptsHistorial"><script th:src="@{/js/historial.js(v=9)}"></script></th:block>
+</body>
+</html>
