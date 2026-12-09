@@ -60,7 +60,7 @@ class ContratoFrontTest extends PruebaVistas {
             Set<String> idsDePlantillas = new LinkedHashSet<>();
             for (String url : e.getValue()) {
                 String html = paginaRenderizada(url);
-                assertThat(html).as(url + " carga " + e.getKey()).contains("/js/" + e.getKey() + "?v=9");
+                assertThat(html).as(url + " carga " + e.getKey()).contains("/js/" + e.getKey() + "?v=10");
                 idsDePlantillas.addAll(idsEnHtml(html));
             }
             Set<String> faltan = new LinkedHashSet<>(idsEnJs(e.getKey()));
@@ -86,7 +86,7 @@ class ContratoFrontTest extends PruebaVistas {
     void cadaPaginaCargaComunJsYSusEstaticosExisten() throws Exception {
         for (String url : TODAS_LAS_PAGINAS) {
             String html = paginaRenderizada(url);
-            assertThat(html).as(url).contains("/js/comun.js?v=9", "/css/tiza.css?v=9", "id=\"avisos\"");
+            assertThat(html).as(url).contains("/js/comun.js?v=10", "/css/tiza.css?v=10", "id=\"avisos\"");
             Matcher m = Pattern.compile("(?:src|href)=\"(/(?:js|css|img)/[^\"?]+)").matcher(html);
             while (m.find()) {
                 assertThat(new ClassPathResource("static" + m.group(1)).exists()).as(m.group(1)).isTrue();

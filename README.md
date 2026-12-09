@@ -76,6 +76,10 @@ Vencer la suscripción de un usuario (requiere el perfil `demo` del paso 1):
 
 Reemplace en `.env` las cuatro variables `WOMPI_*` por las del panel de comercios del **sandbox** (`pub_test_...`, `prv_test_...`, secretos de integridad y de eventos) y reinicie. Entonces el pago del paso 3 se hace en el sitio de Wompi y, al volver, `/pagos/resultado` confirma solo. Si Wompi no lo devuelve a la app, abra `/pagos/resultado` y escriba el id de la transacción.
 
+### Activar planes a mano (sin Wompi)
+
+Para pagos por transferencia, convenios o cortesías, el administrador activa el plan desde `/admin`, pestaña **Usuarios**: botón **Activar plan** en la fila del usuario, elija plan, meses (1 a 12) y una nota opcional, y confirme. Si el usuario ya tiene ese plan vigente, se extiende desde su vencimiento; si no tiene plan o está vencido, empieza ahora; si tiene otro plan vigente, el nuevo lo reemplaza desde hoy (igual que al pagar otro plan). **Cancelar plan** cierra la suscripción vigente. No aplica a cuentas admin ni a cuentas suspendidas. Cada acción queda en la auditoría (`suscripcion.activada` / `suscripcion.cancelada`) con el id del admin. API: `POST` y `DELETE /api/admin/usuarios/{id}/suscripcion` ([contrato](docs/contrato-tecnico.md#8-admin)).
+
 ## Qué es y qué NO es
 
 **Es:** una aplicación Spring Boot (Java, Thymeleaf, Spring Security, JPA, Flyway, PostgreSQL) con:

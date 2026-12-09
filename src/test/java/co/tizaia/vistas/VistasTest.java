@@ -25,13 +25,13 @@ class VistasTest extends PruebaVistas {
     void landingTieneSusSecciones() throws Exception {
         String html = html("/");
         assertThat(html).contains("id=\"inicio\"", "id=\"servicios\"", "id=\"como-funciona\"", "id=\"contacto\"",
-                "id=\"cabecera\"", "/js/publico.js?v=9", "/css/tiza.css?v=9");
+                "id=\"cabecera\"", "/js/publico.js?v=10", "/css/tiza.css?v=10");
     }
 
     @Test
     void loginTieneFormularioSinAuth0NiRecordar() throws Exception {
         String html = html("/login");
-        assertThat(html).contains("id=\"form-login\"", "id=\"email\"", "id=\"password\"", "/js/acceso.js?v=9");
+        assertThat(html).contains("id=\"form-login\"", "id=\"email\"", "id=\"password\"", "/js/acceso.js?v=10");
         assertThat(html).doesNotContain("Auth0", "recordar", "Recordar");
     }
 
@@ -91,7 +91,7 @@ class VistasTest extends PruebaVistas {
     void conUsuarioSeRenderizanLasPrivadas() throws Exception {
         iniciarSesionComo("Ana Pérez", "basico");
         assertThat(html("/app")).contains("id=\"form-consulta\"", "id=\"btn-usuario\"", "Ana Pérez", "AP",
-                "En esta entrega las respuestas son simuladas", "/js/lateral.js?v=9", "/js/app.js?v=9");
+                "En esta entrega las respuestas son simuladas", "/js/lateral.js?v=10", "/js/app.js?v=10");
         assertThat(html("/historial")).contains("id=\"tabla-historial\"", "aria-current=\"page\"");
         assertThat(html("/configuracion")).contains("id=\"form-perfil-ajustes\"", "id=\"form-password\"",
                 "id=\"form-codigo\"", "value=\"rectora@colegio.edu.co\"", "2026-03-04");

@@ -8,7 +8,9 @@ import co.tizaia.usuarios.Permisos;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -29,13 +31,16 @@ public class AdminControlador {
     private final ServicioAdminUsuarios usuarios;
     private final ServicioAdminPermisos permisos;
     private final ServicioAdminPlanes planes;
+    private final ServicioAdminSuscripciones suscripciones;
 
     public AdminControlador(ConsultasAdmin consultas, ServicioAdminUsuarios usuarios,
-                            ServicioAdminPermisos permisos, ServicioAdminPlanes planes) {
+                            ServicioAdminPermisos permisos, ServicioAdminPlanes planes,
+                            ServicioAdminSuscripciones suscripciones) {
         this.consultas = consultas;
         this.usuarios = usuarios;
         this.permisos = permisos;
         this.planes = planes;
+        this.suscripciones = suscripciones;
     }
 
     @GetMapping("/resumen")
@@ -56,6 +61,24 @@ public class AdminControlador {
                                     HttpServletRequest peticion) {
         CuentaActual admin = actor(peticion);
         usuarios.cambiarEstado(id, cuerpo, admin.id(), admin.email(), ServicioAuditoria.ipDe(peticion));
+        return Salidas.Ok.SI;
+    }
+
+    /** Activa o extiende a mano el plan de un usuario (pago fuera de la pasarela). */
+    @PostMapping("/usuarios/{id}/suscripcion")
+    @Permiso(Permisos.ADMIN_USUARIOS)
+    public Salidas.SuscripcionAdmin activarPlan(@PathVariable long id, @RequestBody Map<String, Object> cuerpo,
+                                                HttpServletRequest peticion) {
+        CuentaActual admin = actor(peticion);
+        return suscripciones.activar(id, cuerpo, admin.id(), ServicioAuditoria.ipDe(peticion));
+    }
+
+    /** Cancela la suscripción vigente de un usuario. */
+    @DeleteMapping("/usuarios/{id}/suscripcion")
+    @Permiso(Permisos.ADMIN_USUARIOS)
+    public Salidas.Ok cancelarPlan(@PathVariable long id, HttpServletRequest peticion) {
+        CuentaActual admin = actor(peticion);
+        suscripciones.cancelar(id, admin.id(), ServicioAuditoria.ipDe(peticion));
         return Salidas.Ok.SI;
     }
 

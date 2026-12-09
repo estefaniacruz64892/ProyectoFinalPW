@@ -12,6 +12,63 @@
     document.getElementById("kpis").innerHTML = items.map(([l, v]) => `<div class="kpi"><div class="v">${e(v)}</div><div class="l">${l}</div></div>`).join("");
   }
 
+  /* Formulario accesible (<dialog>) para activar o extender el plan de un usuario. */
+  function formularioPlan(planes, nombre) {
+    return new Promise((resolver) => {
+      const d = document.createElement("dialog");
+      d.className = "modal";
+      d.setAttribute("aria-labelledby", "plan-titulo");
+      d.innerHTML = `<form method="dialog">
+        <div class="modal-cuerpo"><h2 id="plan-titulo">Activar plan</h2>
+          <p>Para ${e(nombre)}. Si ya tiene ese plan vigente, se extiende desde su vencimiento; si tiene otro plan, este lo reemplaza desde hoy.</p>
+          <div class="campo" style="margin:1rem 0 0"><label for="plan-codigo">Plan</label>
+            <select id="plan-codigo" required>${planes.map((p) => `<option value="${e(p.codigo)}">${e(p.nombre)}</option>`).join("")}</select></div>
+          <div class="campo" style="margin:1rem 0 0"><label for="plan-meses">Meses (1 a 12)</label>
+            <input id="plan-meses" type="number" min="1" max="12" step="1" value="1" required></div>
+          <div class="campo" style="margin:1rem 0 0"><label for="plan-nota">Nota (opcional)</label>
+            <input id="plan-nota" type="text" maxlength="200" placeholder="Ej.: transferencia del 8 de diciembre"></div>
+          <span class="err" id="plan-err" role="alert"></span></div>
+        <div class="modal-acciones"><button class="btn btn-secundario" value="cancelar" formnovalidate>Cancelar</button>
+          <button class="btn" value="ok">Continuar</button></div></form>`;
+      document.body.appendChild(d);
+      const meses = d.querySelector("#plan-meses");
+      d.querySelector("form").addEventListener("submit", (ev) => {
+        const n = Number(meses.value);
+        if (ev.submitter?.value === "ok" && !(Number.isInteger(n) && n >= 1 && n <= 12)) {
+          ev.preventDefault();
+          d.querySelector("#plan-err").textContent = "Los meses deben ser un entero entre 1 y 12.";
+        }
+      });
+      d.addEventListener("close", () => {
+        const ok = d.returnValue === "ok";
+        const nota = d.querySelector("#plan-nota").value.trim();
+        const res = ok ? { plan: d.querySelector("#plan-codigo").value, nombrePlan: d.querySelector("#plan-codigo").selectedOptions[0].textContent,
+          meses: Number(meses.value), nota } : null;
+        d.remove();
+        resolver(res);
+      });
+      d.showModal();
+      d.querySelector("#plan-codigo").focus();
+    });
+  }
+
+  async function activarPlan(tr) {
+    const nombre = tr.firstElementChild.textContent;
+    const { planes } = await Tiza.api("/api/admin/planes");
+    const activos = planes.filter((p) => p.activo);
+    if (!activos.length) { Tiza.alerta("No hay planes activos."); return; }
+    const datos = await formularioPlan(activos, nombre);
+    if (!datos) return;
+    const confirmado = await Tiza.confirmar({ titulo: `¿Activar ${datos.nombrePlan} por ${datos.meses} ${datos.meses === 1 ? "mes" : "meses"} a ${nombre}?`,
+      texto: "Quedará registrado en la auditoría con tu usuario.", confirmar: "Activar plan" });
+    if (!confirmado) return;
+    const cuerpo = { plan: datos.plan, meses: datos.meses };
+    if (datos.nota) cuerpo.nota = datos.nota;
+    const r = await Tiza.api(`/api/admin/usuarios/${tr.dataset.id}/suscripcion`, { metodo: "POST", cuerpo });
+    Tiza.alerta(`Plan activo hasta el ${new Date(r.vence_en).toLocaleDateString("es-CO")}.`, "ok");
+    await vistas.usuarios(); kpis();
+  }
+
   const vistas = {
     async usuarios() {
       const { usuarios } = await Tiza.api("/api/admin/usuarios");
@@ -20,7 +77,9 @@
           <td>${e(u.rol)}</td><td><span class="chip ${u.estado}">${e(u.estado)}</span></td>
           <td>${u.suscripcion_fin ? new Date(u.suscripcion_fin).toLocaleDateString("es-CO") : "—"}</td>
           <td>${u.rol === "admin" ? "" : `<button class="btn btn-chico ${u.estado === "activo" ? "btn-peligro" : ""}" data-estado="${u.estado === "activo" ? "suspendido" : "activo"}">
-            ${u.estado === "activo" ? "Suspender" : "Reactivar"}</button>`}</td></tr>`).join("")}</tbody></table>`;
+            ${u.estado === "activo" ? "Suspender" : "Reactivar"}</button>
+            ${u.estado === "activo" ? `<button class="btn btn-chico btn-secundario" data-activar-plan>Activar plan</button>` : ""}
+            ${u.suscripcion_fin ? `<button class="btn btn-chico btn-secundario" data-cancelar-plan>Cancelar plan</button>` : ""}`}</td></tr>`).join("")}</tbody></table>`;
     },
     async permisos() {
       const { roles, permisos, matriz } = await Tiza.api("/api/admin/permisos");
@@ -66,6 +125,20 @@
         await Tiza.api(`/api/admin/usuarios/${id}`, { metodo: "PATCH", cuerpo: { estado: btnEstado.dataset.estado } });
         Tiza.alerta("Usuario actualizado.", "ok");
         await vistas.usuarios(); kpis();
+      }
+      const btnActivar = ev.target.closest("[data-activar-plan]");
+      if (btnActivar) await activarPlan(btnActivar.closest("tr"));
+      const btnCancelar = ev.target.closest("[data-cancelar-plan]");
+      if (btnCancelar) {
+        const tr = btnCancelar.closest("tr");
+        const nombre = tr.firstElementChild.textContent;
+        const ok = await Tiza.confirmar({ titulo: `¿Cancelar el plan de ${nombre}?`,
+          texto: "Perderá el acceso a las consultas de inmediato.", confirmar: "Cancelar plan", peligro: true });
+        if (ok) {
+          await Tiza.api(`/api/admin/usuarios/${tr.dataset.id}/suscripcion`, { metodo: "DELETE" });
+          Tiza.alerta("Plan cancelado.", "ok");
+          await vistas.usuarios(); kpis();
+        }
       }
       if (ev.target.id === "guardar-matriz") {
         const matriz = {};

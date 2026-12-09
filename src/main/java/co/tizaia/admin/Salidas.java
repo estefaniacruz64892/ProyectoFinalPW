@@ -41,6 +41,10 @@ public final class Salidas {
     public record Eventos(List<EventoAdmin> eventos) {
     }
 
+    /** Resultado de activar o extender a mano: plan y nuevo vencimiento. */
+    public record SuscripcionAdmin(String plan, Instant venceEn) {
+    }
+
     public record Ok(boolean ok) {
         public static final Ok SI = new Ok(true);
     }

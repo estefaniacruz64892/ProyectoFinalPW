@@ -29,6 +29,9 @@ public class ServicioSuscripciones {
     /** Zona con la que se calculan los meses calendario. */
     public static final ZoneId ZONA = ZoneId.of("America/Bogota");
 
+    /** Tope de meses por activación manual. */
+    public static final int MAX_MESES_MANUAL = 12;
+
     static final String RENOVADA = "renovada";
     static final String NUEVA = "nueva";
     static final String CAMBIO_DE_PLAN = "cambio de plan";
@@ -55,6 +58,11 @@ public class ServicioSuscripciones {
         return ZonedDateTime.ofInstant(desde, ZONA).plusMonths(1).toInstant();
     }
 
+    /** {@code meses} meses calendario después de {@code desde} (un solo salto, en hora de Bogotá). */
+    public static Instant masMeses(Instant desde, int meses) {
+        return ZonedDateTime.ofInstant(desde, ZONA).plusMonths(meses).toInstant();
+    }
+
     /**
      * Deja al usuario con una suscripción vigente al plan indicado. Bloquea la fila del usuario
      * (así se serializa con otra activación y con la tarea de vencimiento) y participa en la
@@ -65,7 +73,7 @@ public class ServicioSuscripciones {
      */
     @Transactional(propagation = Propagation.REQUIRED)
     public Suscripcion activar(long usuarioId, String planCodigo, String ip) {
-        return activarInterno(usuarioId, planCodigo, ip, true);
+        return activarInterno(usuarioId, planCodigo, 1, ip, true, null);
     }
 
     /**
@@ -77,10 +85,50 @@ public class ServicioSuscripciones {
      */
     @Transactional(propagation = Propagation.REQUIRED)
     public Suscripcion activarPagado(long usuarioId, String planCodigo, String ip) {
-        return activarInterno(usuarioId, planCodigo, ip, false);
+        return activarInterno(usuarioId, planCodigo, 1, ip, false, null);
     }
 
-    private Suscripcion activarInterno(long usuarioId, String planCodigo, String ip, boolean exigirActivo) {
+    /**
+     * Activación a mano por un administrador (sin pasarela): misma lógica que el pago, por
+     * {@code meses} meses. Mismo plan vigente: se extiende desde su vencimiento. Sin suscripción o
+     * vencida: empieza ahora. Otro plan vigente: se cierra (CANCELADA, "cambio de plan") y el nuevo
+     * empieza ahora, igual que cuando el usuario paga otro plan; los días restantes no se trasladan.
+     *
+     * @param origen texto para el rastro de auditoría (quién y por qué); sin datos sensibles
+     * @throws ErrorNegocio 400 si el plan no existe, está inactivo o los meses no están en 1..12;
+     *                      404 si no existe el usuario
+     */
+    @Transactional(propagation = Propagation.REQUIRED)
+    public Suscripcion activarManual(long usuarioId, String planCodigo, int meses, String ip, String origen) {
+        if (meses < 1 || meses > MAX_MESES_MANUAL) {
+            throw new ErrorNegocio(HttpStatus.BAD_REQUEST, "Los meses deben estar entre 1 y " + MAX_MESES_MANUAL + ".");
+        }
+        return activarInterno(usuarioId, planCodigo, meses, ip, true, origen);
+    }
+
+    /**
+     * Cancela la suscripción vigente del usuario (cierre manual). Bloquea al usuario y luego la suscripción.
+     *
+     * @throws ErrorNegocio 404 si no existe el usuario; 409 si no tiene una suscripción vigente
+     */
+    @Transactional(propagation = Propagation.REQUIRED)
+    public Suscripcion cancelarManual(long usuarioId, String ip, String origen) {
+        Usuario usuario = usuarios.findByIdParaActualizar(usuarioId)
+                .orElseThrow(() -> new ErrorNegocio(HttpStatus.NOT_FOUND, "No encontramos la cuenta."));
+        Instant ahora = reloj.instant();
+        Suscripcion actual = suscripciones.findActivaParaActualizar(usuarioId)
+                .filter(s -> s.getVenceEn().isAfter(ahora))
+                .orElseThrow(() -> new ErrorNegocio(HttpStatus.CONFLICT, "El usuario no tiene una suscripción vigente."));
+        Instant venciaEn = actual.getVenceEn();
+        actual.cancelar(ahora);
+        suscripciones.saveAndFlush(actual);
+        auditoria.registrar(TipoEvento.SUSCRIPCION_CANCELADA, usuarioId, usuario.getEmail(), ip,
+                "plan=" + actual.getPlanCodigo() + "; vencia=" + venciaEn + "; " + origen);
+        return actual;
+    }
+
+    private Suscripcion activarInterno(long usuarioId, String planCodigo, int meses, String ip,
+                                       boolean exigirActivo, String origen) {
         Usuario usuario = usuarios.findByIdParaActualizar(usuarioId)
                 .orElseThrow(() -> new ErrorNegocio(HttpStatus.NOT_FOUND, "No encontramos la cuenta."));
         String codigo = planCodigo == null ? "" : planCodigo;
@@ -99,7 +147,7 @@ public class ServicioSuscripciones {
         if (existente.isPresent() && existente.get().getVenceEn().isAfter(ahora)
                 && existente.get().getPlanCodigo().equals(codigo)) {
             resultado = existente.get();
-            resultado.extender(masUnMes(resultado.getVenceEn()));
+            resultado.extender(masMeses(resultado.getVenceEn(), meses));
             tipo = RENOVADA;
         } else {
             if (existente.isPresent()) {
@@ -114,7 +162,7 @@ public class ServicioSuscripciones {
             } else {
                 tipo = NUEVA;
             }
-            resultado = new Suscripcion(usuarioId, codigo, ahora, masUnMes(ahora));
+            resultado = new Suscripcion(usuarioId, codigo, ahora, masMeses(ahora, meses));
         }
         resultado = suscripciones.saveAndFlush(resultado);
         // Rastro completo: lo que cierra esta activación se audita igual que lo cierra la tarea de vencimiento.
@@ -123,7 +171,8 @@ public class ServicioSuscripciones {
                     "plan=" + canceladaPlan + "; vencio=" + canceladaVencia + "; " + motivoCancelacion);
         }
         auditoria.registrar(TipoEvento.SUSCRIPCION_ACTIVADA, usuarioId, usuario.getEmail(), ip,
-                "plan=" + codigo + "; vence=" + resultado.getVenceEn() + "; " + tipo);
+                "plan=" + codigo + "; vence=" + resultado.getVenceEn() + "; " + tipo
+                        + (origen == null ? "" : "; " + origen));
         return resultado;
     }
 }
