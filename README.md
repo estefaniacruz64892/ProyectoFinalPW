@@ -4,6 +4,24 @@ Plataforma web de consultas jurídicas con historial cifrado por usuario, roles,
 
 Documentación complementaria: [arquitectura](docs/arquitectura.md), [propuesta de pasarela de pagos](docs/propuesta-pasarela-pagos.md), [plan](docs/plan-implementacion.md) y [contrato técnico](docs/contrato-tecnico.md).
 
+## Capturas de pantalla
+
+**Página de inicio**
+
+![Página de inicio de Tiza IA](docs/capturas/inicio.png)
+
+**Inicio de sesión**
+
+![Inicio de sesión](docs/capturas/login.png)
+
+**Espacio de consultas: pizarrón del caso con la respuesta de Gemini, guardada cifrada**
+
+![Consulta con respuesta de la IA](docs/capturas/consulta.webp)
+
+**Panel de administración: usuarios, suspensión y activación manual de planes**
+
+![Panel de administración](docs/capturas/admin.png)
+
 ## Ejecución paso a paso
 
 Todos los comandos van en **PowerShell, abierto en la carpeta del proyecto**, y en **una misma ventana** (las variables `$env:` solo duran en esa ventana). El archivo `.env` ya trae valores de prueba que funcionan en este equipo; ábralo para ver la contraseña del administrador.
