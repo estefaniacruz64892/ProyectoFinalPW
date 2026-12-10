@@ -2,6 +2,8 @@
 
 Plataforma web de consultas jurídicas con historial cifrado por usuario, roles, suscripciones y pagos de prueba. Proyecto académico.
 
+**App en línea:** https://proyectofinalpw-production.up.railway.app
+
 Documentación complementaria: [arquitectura](docs/arquitectura.md), [propuesta de pasarela de pagos](docs/propuesta-pasarela-pagos.md), [plan](docs/plan-implementacion.md) y [contrato técnico](docs/contrato-tecnico.md).
 
 ## Capturas de pantalla
